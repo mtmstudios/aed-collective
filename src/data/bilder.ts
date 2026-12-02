@@ -54,11 +54,16 @@ export const eventBilder: Record<string, string> = {
   "brenzkirche-iba27": "/bilder/event/brenzkirche-iba27.webp",
   "curious-career-club": "/bilder/event/curious-career-club.webp",
   "e-1027-eileen-gray": "/bilder/event/e-1027-eileen-gray.webp",
+  // Zweiter Abend der Reihe „Grenzen überwinden“ und bewusst dieselbe Datei
+  // wie der Auftakt am 21.10.: Für diesen Abend gibt es noch kein eigenes,
+  // freigegebenes Foto. Weil beide auf dieselbe Datei zeigen, gilt ein später
+  // eingetragener Bildnachweis automatisch für beide Seiten.
+  "erinnerungskultur-im-oeffentlichen-raum": "/bilder/event/barrierefreie-leitsysteme.webp",
   "fassaden-beschreiben": "/bilder/event/fassaden-beschreiben.webp",
   "groundbreaking-future": "/bilder/event/groundbreaking-future.webp",
   "gruener-bauen-geht-doch": "/bilder/event/gruener-bauen-geht-doch.webp",
   "haus-des-tourismus": "/bilder/event/haus-des-tourismus.webp",
-  "hoelderlinhaus": "/bilder/event/hoelderlinhaus.webp",
+  hoelderlinhaus: "/bilder/event/hoelderlinhaus.webp",
   "jung-und-hungrig-haus-otto": "/bilder/event/jung-und-hungrig-haus-otto.webp",
   "jung-und-hungrig-johannes-breuer": "/bilder/event/jung-und-hungrig-johannes-breuer.webp",
   "papierkunst-preview-waiblingen": "/bilder/event/papierkunst-preview-waiblingen.webp",
