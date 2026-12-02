@@ -96,7 +96,11 @@ function ProgrammPage() {
             <button
               key={f}
               type="button"
-              onClick={() => setFilter(f)}
+              onClick={() => {
+                setFilter(f);
+                // Ohne kommende Termine zeigt nur das Archiv die passenden Artikel.
+                if (f !== "Alle") setArchivOffen(true);
+              }}
               aria-pressed={filter === f}
               className={`font-sans text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
                 filter === f
