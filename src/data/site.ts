@@ -58,6 +58,19 @@ export type EventItem = {
 
 export const events: EventItem[] = [
   {
+    slug: "erinnerungskultur-im-oeffentlichen-raum",
+    titel: "Erinnerungskultur im öffentlichen Raum",
+    datum: "2026-12-09",
+    uhrzeit: "19:00–21:00",
+    ort: "Hospitalhof Stuttgart, Büchsenstraße 33",
+    format: "Vortrag",
+    teaser:
+      "Reihe „Grenzen überwinden“: Wie wird das Gestern im Heute sichtbar – und welche Rolle spielen Kunst, Architektur und Gestaltung?",
+    text: "Die Grenze zwischen Gegenwart und Vergangenem ist fließend. Erinnerungen und Relikte sind allgegenwärtig, aber nicht immer können oder wollen wir sie sehen. Wie kann das Gestern im Heute sichtbar gemacht werden? Und welche Rolle spielen hierbei Kunst, Architektur und Gestaltung? Konkrete Projekte werden vorgestellt und diskutiert: der Birkenkopf als Erinnerungszeichen, die Konzeption und Architektur der Gedenkstätte »Zeichen der Erinnerung« an den Gleisen im Inneren Nordbahnhof, die künstlerische Intervention als Element der Erinnerungskultur. Referent:innen: Giuliana Fronte (Institut für Grundlagen moderner Architektur und Entwerfen (IGmA) der Universität Stuttgart), Nikolaus Koliusis (freier Künstler), Prof. Ole Saß (Gedenkstätte Zeichen der Erinnerung e. V.), Franziska Weber (Koordinationsstelle Erinnerungskultur der Stadt Stuttgart). Eine Kooperationsveranstaltung des aed e.V. mit dem Internationalen Zentrum für Kultur- und Technikforschung der Universität Stuttgart (IZKT) und dem Evangelischen Bildungszentrum Hospitalhof Stuttgart.",
+    anmeldung:
+      "https://eventfrog.de/de/p/fuehrungen-vortraege/geschichte-gesellschaft/erinnerungskultur-im-oeffentlichen-raum-stuttgart-7531343084841360111.html",
+  },
+  {
     slug: "barrierefreie-leitsysteme",
     titel: "Vom Trennen und Verbinden – barrierefreie Leitsysteme",
     datum: "2026-10-21",
