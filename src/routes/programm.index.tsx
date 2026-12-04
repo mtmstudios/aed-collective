@@ -135,16 +135,8 @@ function ProgrammPage() {
             <p className="meta mt-2">
               05. Dezember 2026 bis zum 28. Februar 2027 · Christophstr. 6, 70178 Stuttgart
             </p>
-            <p className="mt-4 max-w-prose">Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus. Den Beginn unserer Ausstellungsreihe machen der Maler Marco Stanke und der Stuttgarter Produktdesigner Alex Klein (studio creative underdogs).</p>
-          </div>
-          <div className="md:col-span-6">
-            <p className="eyebrow">Erste Ausstellung im aed STUDIO</p>
-            <div className="mt-4 max-w-prose space-y-4">
-              <p>FORM OF PLAY eröffnet am 05. Dezember 2026 und ist bis zum 28. Februar 2027 zu sehen.</p>
-              <p>Mit FORM OF PLAY treffen zwei gestalterische Positionen aufeinander, die mehr verbindet, als es zunächst scheint: die Lust am Experiment, das Spiel mit Material und Form und die Freude daran, Konventionen zu hinterfragen.</p>
-              <p>Während Marco Stanke Leinwand, Farbe und Keilrahmen zu überraschenden Bildobjekten und raumgreifenden Installationen transformiert, entwickelt Alex Klein expressive Designobjekte zwischen Funktion, Skulptur und Experiment.</p>
-              <p>Ein spielerischer Dialog zwischen Kunst und Design, zwischen Zweck und Zweckfreiheit, zwischen vertrauten Formen und neuen Perspektiven. Mutig, unkonventionell und mit einer guten Portion Humor.</p>
-              <p>Zu jeder Ausstellung gibt es ein offenes Programm mit Talks, Konzerten, Performances und Workshops. Komm vorbei, entdecke neue Arbeiten und misch dich ins Gespräch ein.</p>
+            <p className="mt-4 max-w-prose">Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
+            <div className="mt-4 space-y-4">
               <p>
                 aed STUDIO
                 <br />
@@ -153,6 +145,18 @@ function ProgrammPage() {
                 70178 Stuttgart
               </p>
               <p>Öffnungszeiten: Di – Fr 11:00 – 18:00 Uhr</p>
+            </div>
+          </div>
+          <div className="md:col-span-6">
+            <p className="eyebrow">Erste Ausstellung im aed STUDIO</p>
+            <h3 className="display-md mt-2">FORM OF PLAY</h3>
+            <div className="mt-6 max-w-prose space-y-4">
+              <p>Den Beginn unserer Ausstellungsreihe machen der Maler Marco Stanke und der Stuttgarter Produktdesigner Alex Klein (studio creative underdogs).</p>
+              <p>FORM OF PLAY eröffnet am 05. Dezember 2026 und ist bis zum 28. Februar 2027 zu sehen.</p>
+              <p>Mit FORM OF PLAY treffen zwei gestalterische Positionen aufeinander, die mehr verbindet, als es zunächst scheint: die Lust am Experiment, das Spiel mit Material und Form und die Freude daran, Konventionen zu hinterfragen.</p>
+              <p>Während Marco Stanke Leinwand, Farbe und Keilrahmen zu überraschenden Bildobjekten und raumgreifenden Installationen transformiert, entwickelt Alex Klein expressive Designobjekte zwischen Funktion, Skulptur und Experiment.</p>
+              <p>Ein spielerischer Dialog zwischen Kunst und Design, zwischen Zweck und Zweckfreiheit, zwischen vertrauten Formen und neuen Perspektiven. Mutig, unkonventionell und mit einer guten Portion Humor.</p>
+              <p>Zu jeder Ausstellung gibt es ein offenes Programm mit Talks, Konzerten, Performances und Workshops. Komm vorbei, entdecke neue Arbeiten und misch dich ins Gespräch ein.</p>
             </div>
           </div>
         </article>
