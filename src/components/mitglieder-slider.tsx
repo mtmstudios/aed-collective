@@ -9,7 +9,7 @@ function Portraet({ person }: { person: Person }) {
 
   const karte = (
     <>
-      <div className="img-zoom relative aspect-3/4 w-[168px] bg-muted md:w-[212px]">
+      <div className="img-zoom relative aspect-3/4 w-full bg-muted">
         {bild ? (
           <>
             <Bild
@@ -26,8 +26,8 @@ function Portraet({ person }: { person: Person }) {
           <div className="h-full w-full bg-muted" aria-hidden="true" />
         )}
       </div>
-      <p className="mt-3 w-[168px] display-sm leading-tight md:w-[212px]">{person.name}</p>
-      <p className="meta mt-1 w-[168px] md:w-[212px]">{person.rolle}</p>
+      <p className="mt-3 w-full font-display text-lg leading-tight font-medium wrap-break-word hyphens-auto md:text-xl">{person.name}</p>
+      <p className="meta mt-1 w-full wrap-break-word">{person.rolle}</p>
     </>
   );
 
