@@ -11,7 +11,6 @@ import type { Person } from "@/data/site";
 import { personenBilder } from "@/data/bilder";
 import { Bild } from "@/components/bild";
 import { BildCredit } from "@/components/bild-credit";
-import { MailLink } from "@/components/mail-link";
 
 /** Porträt aus dem gesicherten Bildbestand der alten Website. */
 export function personenBild(name: string) {
@@ -106,28 +105,15 @@ export function PersonDialog({
             </div>
           </div>
           <div className="w-full p-6 sm:p-8">
-            {person.statement && (
-              <div className="space-y-4 leading-relaxed">
-                {person.statement
-                  .split("\n")
-                  .filter(Boolean)
-                  .map((p, i) => (
-                    <p key={i}>{p}</p>
-                  ))}
-              </div>
-            )}
-            {person.email && (
-              <MailLink adresse={person.email} className="meta mt-6 inline-flex link-underline" />
-            )}
             {personLinks(person).length > 0 && (
-              <ul className="mt-4 space-y-1">
+              <ul className="flex flex-wrap gap-2">
                 {personLinks(person).map((l) => (
                   <li key={l.url}>
                     <a
                       href={l.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="meta link-underline"
+                      className="meta inline-flex min-h-11 items-center border border-foreground px-4 hover:bg-foreground hover:text-background"
                     >
                       {l.label}
                     </a>
