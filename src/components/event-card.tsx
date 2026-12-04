@@ -34,7 +34,7 @@ export function EventCard({ event, gross = false }: { event: EventItem; gross?: 
         </div>
 
         <p className="eyebrow mt-4">{event.format}</p>
-        <h3 className={`mt-2 ${gross ? "display-md" : "display-sm"}`}>{event.titel}</h3>
+        <h3 className={`mt-2 ${gross ? "display-md" : "display-sm min-h-[2lh]"}`}>{event.titel}</h3>
         <p className="meta mt-2">
           <time dateTime={event.datum}>{formatDatum(event.datum)}</time>
           {" · "}
