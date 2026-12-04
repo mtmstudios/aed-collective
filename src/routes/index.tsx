@@ -37,14 +37,8 @@ function Index() {
   const kommende = events
     .filter((e) => e.datum >= heute)
     .sort((a, b) => a.datum.localeCompare(b.datum));
-  const vergangene = events
-    .filter((e) => e.datum < heute)
-    .sort((a, b) => b.datum.localeCompare(a.datum));
-  // Erst die anstehenden Termine, danach mit den jüngsten Rückblicken auffüllen
-  const liste = [...kommende, ...vergangene];
-  const [aufmacher, ...weitere] = liste;
-  const nebenan = weitere.slice(0, 2);
-  const reihe = weitere.slice(2, 5);
+  // Auf der Startseite nur der nächste Termin; Vergangenes steht im Programm-Archiv
+  const aktuell = kommende[0];
   // Vorstand und Beirat als Gesichter des Vereins, ohne Doppelungen
   const koepfe = [...vorstand, ...beirat].filter(
     (p, i, alle) => alle.findIndex((a) => a.name === p.name) === i,
@@ -104,25 +98,13 @@ function Index() {
           noRule
         />
         <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-12">
-          {aufmacher && (
-            <div className="md:col-span-7">
-              <EventCard event={aufmacher} gross />
+          {/* Links folgt der große Beitrag, sobald Bild und Text vorliegen */}
+          {aktuell && (
+            <div className="md:col-span-5 md:col-start-8">
+              <EventCard event={aktuell} />
             </div>
           )}
-          <div className="grid gap-10 md:col-span-5">
-            {nebenan.map((e) => (
-              <EventCard key={e.slug} event={e} />
-            ))}
-          </div>
         </div>
-
-        {reihe.length > 0 && (
-          <div className="mt-10 grid gap-x-8 gap-y-12 rule-t pt-10 md:grid-cols-3">
-            {reihe.map((e) => (
-              <EventCard key={e.slug} event={e} />
-            ))}
-          </div>
-        )}
       </section>
 
       {/* Die Köpfe des Vereins als Laufband */}
