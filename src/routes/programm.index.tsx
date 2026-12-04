@@ -132,7 +132,7 @@ function ProgrammPage() {
               aed STUDIO – ein Raum für Kunst und Gestaltung
             </h2>
             <div className="mt-4 space-y-4">
-              <p>Was entsteht, wenn eine Filmemacherin mit einem Architekten arbeitet oder Sound auf Design trifft? Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
+              <p>Was entsteht, wenn eine Filmemacherin mit einem Architekten arbeitet oder Sound auf Design trifft?<br />Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
               <div className="space-y-4">
                 <p>
                   aed STUDIO
