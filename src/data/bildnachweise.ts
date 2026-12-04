@@ -12,8 +12,10 @@ import { createContext, createElement, useContext, type ReactNode } from "react"
  * gerendert werden.
  */
 
-/** Rückfall für Bilder, die bewusst fest verdrahtet sind – normalerweise leer. */
-export const bildnachweise: Record<string, string> = {};
+/** Bestätigte Nachweise bleiben auch bei einem Ausfall des Bildverzeichnisses sichtbar. */
+export const bildnachweise: Record<string, string> = {
+  "/bilder/person/prof-lucio-blandini.webp": "Janine Kyofsky",
+};
 
 type Freigaben = { nachweise: Record<string, string>; gesperrt: Set<string> };
 
