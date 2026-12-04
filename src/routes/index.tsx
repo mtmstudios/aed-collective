@@ -109,7 +109,7 @@ function Index() {
                 alt="aed STUDIO – ein Raum für Kunst und Gestaltung"
                 loading="lazy"
                 decoding="async"
-                className="h-full w-full object-cover object-[50%_80%]"
+                className="h-full w-full object-cover object-[50%_77%]"
               />
             </div>
             <p className="eyebrow mt-4">Neues Format</p>
