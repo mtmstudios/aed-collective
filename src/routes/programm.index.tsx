@@ -118,7 +118,28 @@ function ProgrammPage() {
       <section className="shell topic-rule py-12 md:py-16" aria-labelledby="studio-titel">
         <article className="grid gap-x-8 gap-y-8 md:grid-cols-12">
           <div className="md:col-span-6">
-          <div className="relative aspect-4/3 bg-muted">
+            <p className="eyebrow">Neues Format</p>
+            <h2 id="studio-titel" className="display-md mt-2">
+              aed STUDIO – ein Raum für Kunst und Gestaltung
+            </h2>
+            <p className="meta mt-2">
+              05. Dezember 2026 bis zum 28. Februar 2027 · Christophstr. 6, 70178 Stuttgart
+            </p>
+            <div className="mt-4 grid gap-6 sm:grid-cols-2">
+              <p>Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
+              <div className="space-y-4">
+                <p>
+                  aed STUDIO
+                  <br />
+                  Christophstr. 6
+                  <br />
+                  70178 Stuttgart
+                </p>
+                <p>Öffnungszeiten: Di – Fr 11:00 – 18:00 Uhr</p>
+              </div>
+            </div>
+            <div className="mt-8">
+              <div className="relative aspect-4/3 bg-muted">
               <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
               <Bild
                 src="/bilder/event/aed-studio-form-of-play.webp"
@@ -128,23 +149,6 @@ function ProgrammPage() {
                 className="h-full w-full object-cover object-[50%_77%]"
               />
             </div>
-            <p className="eyebrow mt-6">Neues Format</p>
-            <h2 id="studio-titel" className="display-md mt-2">
-              aed STUDIO – ein Raum für Kunst und Gestaltung
-            </h2>
-            <p className="meta mt-2">
-              05. Dezember 2026 bis zum 28. Februar 2027 · Christophstr. 6, 70178 Stuttgart
-            </p>
-            <p className="mt-4 max-w-prose">Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
-            <div className="mt-4 space-y-4">
-              <p>
-                aed STUDIO
-                <br />
-                Christophstr. 6
-                <br />
-                70178 Stuttgart
-              </p>
-              <p>Öffnungszeiten: Di – Fr 11:00 – 18:00 Uhr</p>
             </div>
           </div>
           <div className="md:col-span-6">
