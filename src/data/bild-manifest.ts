@@ -1430,7 +1430,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "jahrgang": null,
     "url": "/bilder/person/prof-lucio-blandini.webp",
     "breite": 900,
-    "hoehe": 1125,
+    "hoehe": 842,
     "verwendungen": [
       "Daten bilder"
     ]
