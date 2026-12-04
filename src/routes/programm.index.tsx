@@ -58,12 +58,14 @@ function ProgrammPage() {
       kommend: gefiltert
         .filter((e) => e.datum >= heute)
         .sort((a, b) => a.datum.localeCompare(b.datum)),
-      letzte: gefiltert
-        .filter((e) => e.datum < heute && e.datum >= grenze)
-        .sort((a, b) => b.datum.localeCompare(a.datum)),
-      archiv: gefiltert
-        .filter((e) => e.datum < grenze)
-        .sort((a, b) => b.datum.localeCompare(a.datum)),
+      ...(() => {
+        // Letzte Monate: alle Termine der letzten zwei Monate, mindestens aber die sechs jüngsten.
+        const vergangen = gefiltert
+          .filter((e) => e.datum < heute)
+          .sort((a, b) => b.datum.localeCompare(a.datum));
+        const anzahl = Math.max(6, vergangen.filter((e) => e.datum >= grenze).length);
+        return { letzte: vergangen.slice(0, anzahl), archiv: vergangen.slice(anzahl) };
+      })(),
     };
   }, [filter]);
 
@@ -244,7 +246,7 @@ function ProgrammPage() {
           <p id="archiv-titel" className="eyebrow-muted">
             Archiv
           </p>
-          <h2 className="display-sm mt-4 px-6 py-4">Letzte 2 Monate</h2>
+          <h2 className="display-sm mt-4">Letzte Monate</h2>
           {letzte.length > 0 ? (
             <div className="mt-6 mb-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
               {letzte.map((e) => (
@@ -252,7 +254,7 @@ function ProgrammPage() {
               ))}
             </div>
           ) : (
-            <p className="mb-10 px-6 text-muted-foreground">In den letzten zwei Monaten gab es keine Termine.</p>
+            <p className="mt-6 mb-10 text-muted-foreground">Noch keine vergangenen Termine.</p>
           )}
           <button
             type="button"
