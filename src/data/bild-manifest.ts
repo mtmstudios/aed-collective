@@ -212,6 +212,16 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "public/bilder/event/aed-studio-form-of-play.webp",
+    "dateiname": "aed-studio-form-of-play.webp",
+    "kategorie": "event",
+    "jahrgang": null,
+    "url": "/bilder/event/aed-studio-form-of-play.webp",
+    "breite": 720,
+    "hoehe": 1080,
+    "verwendungen": []
+  },
+  {
     "pfad": "public/bilder/event/ai-vs-creative-intelligence-die-zukunft-der-kreativbranche.webp",
     "dateiname": "ai-vs-creative-intelligence-die-zukunft-der-kreativbranche.webp",
     "kategorie": "event",

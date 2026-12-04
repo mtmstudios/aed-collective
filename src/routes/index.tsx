@@ -7,6 +7,8 @@ import { LogoGrid, SectionTitle } from "@/components/ui-bits";
 import { CoverSlider } from "@/components/cover-slider";
 import neulandTeaser from "@/assets/neuland-startseite-2027-v4.png.asset.json";
 import { schlussFormatiert } from "@/config/neuland-einreichung";
+import { Bild } from "@/components/bild";
+import { BildCredit } from "@/components/bild-credit";
 import { HAUPTADRESSE } from "@/lib/adresse";
 
 export const Route = createFileRoute("/")({
@@ -98,7 +100,29 @@ function Index() {
           noRule
         />
         <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-12">
-          {/* Links folgt der große Beitrag, sobald Bild und Text vorliegen */}
+          {/* Großer Beitrag: neues Format aed STUDIO */}
+          <article className="md:col-span-7">
+            <div className="relative aspect-4/3 bg-muted">
+              <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
+              <Bild
+                src="/bilder/event/aed-studio-form-of-play.webp"
+                alt="aed STUDIO – ein Raum für Kunst und Gestaltung"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <p className="eyebrow mt-4">Neues Format</p>
+            <h3 className="display-md mt-2">aed STUDIO – ein Raum für Kunst und Gestaltung</h3>
+            <p className="meta mt-2">
+              05. Dezember 2026 bis zum 28. Februar 2027 · Christophstr. 6, 70178 Stuttgart
+            </p>
+            <p className="mt-4 max-w-prose">
+              Was entsteht, wenn eine Filmemacherin mit einem Architekten arbeitet oder Sound auf
+              Design trifft? Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und
+              Gestaltungsschaffende genau das aus.
+            </p>
+          </article>
           {aktuell && (
             <div className="md:col-span-5 md:col-start-8">
               <EventCard event={aktuell} />
