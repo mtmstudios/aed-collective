@@ -117,26 +117,29 @@ function ProgrammPage() {
       {/* Neues Format: aed STUDIO an erster Stelle */}
       <section className="shell topic-rule py-12 md:py-16" aria-labelledby="studio-titel">
         <article className="grid gap-x-8 gap-y-8 md:grid-cols-12">
-          <div className="relative aspect-4/3 bg-muted md:col-span-6">
-            <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
-            <Bild
-              src="/bilder/event/aed-studio-form-of-play.webp"
-              alt="aed STUDIO – ein Raum für Kunst und Gestaltung"
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover object-[50%_77%]"
-            />
-          </div>
           <div className="md:col-span-6">
-            <p className="eyebrow">Neues Format</p>
+          <div className="relative aspect-4/3 bg-muted">
+              <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
+              <Bild
+                src="/bilder/event/aed-studio-form-of-play.webp"
+                alt="aed STUDIO – ein Raum für Kunst und Gestaltung"
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover object-[50%_77%]"
+              />
+            </div>
+            <p className="eyebrow mt-6">Neues Format</p>
             <h2 id="studio-titel" className="display-md mt-2">
               aed STUDIO – ein Raum für Kunst und Gestaltung
             </h2>
             <p className="meta mt-2">
               05. Dezember 2026 bis zum 28. Februar 2027 · Christophstr. 6, 70178 Stuttgart
             </p>
-            <div className="mt-6 max-w-prose space-y-4">
-              <p>Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus. Den Beginn unserer Ausstellungsreihe machen der Maler Marco Stanke und der Stuttgarter Produktdesigner Alex Klein (studio creative underdogs).</p>
+            <p className="mt-4 max-w-prose">Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus. Den Beginn unserer Ausstellungsreihe machen der Maler Marco Stanke und der Stuttgarter Produktdesigner Alex Klein (studio creative underdogs).</p>
+          </div>
+          <div className="md:col-span-6">
+            <p className="eyebrow">Erste Ausstellung im aed STUDIO</p>
+            <div className="mt-4 max-w-prose space-y-4">
               <p>FORM OF PLAY eröffnet am 05. Dezember 2026 und ist bis zum 28. Februar 2027 zu sehen.</p>
               <p>Mit FORM OF PLAY treffen zwei gestalterische Positionen aufeinander, die mehr verbindet, als es zunächst scheint: die Lust am Experiment, das Spiel mit Material und Form und die Freude daran, Konventionen zu hinterfragen.</p>
               <p>Während Marco Stanke Leinwand, Farbe und Keilrahmen zu überraschenden Bildobjekten und raumgreifenden Installationen transformiert, entwickelt Alex Klein expressive Designobjekte zwischen Funktion, Skulptur und Experiment.</p>
