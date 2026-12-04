@@ -980,6 +980,7 @@ export type Person = {
   rolle: string;
   statement?: string;
   link?: string;
+  links?: { url: string; typ: "website" | "linkedin" | "instagram" }[];
   slug?: string;
   email?: string;
 };

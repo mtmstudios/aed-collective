@@ -212,37 +212,166 @@ const ausJury2025 = (name: string) => {
   return p;
 };
 
-export const jury2027: { name: string; rolle: string; link?: string; statement?: string }[] = [
-  { name: "Prof. Anne Bergner", rolle: "Staatliche Akademie der Bildenden Künste Stuttgart" },
-  ausJury2025("Prof. Lucio Blandini"),
+export type PersonLink = { url: string; typ: "website" | "linkedin" | "instagram" };
+
+export const jury2027: {
+  name: string;
+  rolle: string;
+  link?: string;
+  links?: PersonLink[];
+  statement?: string;
+}[] = [
+  {
+    name: "Prof. Anne Bergner",
+    rolle:
+      "Professorin für Grundlagen des Designs und Prototyping, Staatl. Akademie der Bildenden Künste Stuttgart",
+    links: [
+      { url: "https://www.abk-stuttgart.de/person/anne-bergner/", typ: "website" },
+      { url: "https://www.linkedin.com/in/anne-bergner-25a89642/", typ: "linkedin" },
+    ],
+  },
+  {
+    ...ausJury2025("Prof. Lucio Blandini"),
+    rolle:
+      "Vorsitzender des wissenschaftlichen Beirats und Partner der Werner Sobek AG sowie Leiter des ILEK",
+    links: [
+      { url: "https://www.ilek.uni-stuttgart.de", typ: "website" },
+      { url: "https://www.wernersobek.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/lucio-blandini-bba2a54/", typ: "linkedin" },
+    ],
+  },
   {
     name: "Joachim Bosse",
     rolle: "Künstler & Mitgründer der Werbeagentur Dojo",
+    links: [
+      { url: "https://joachimbosse.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/joachim-bosse-16a36a18b/", typ: "linkedin" },
+    ],
     statement:
       "Joachim Bosse (*1983, Bukarest) ist ein deutscher Konzeptkünstler, der zwischen Berlin und Zürich lebt und arbeitet.\nBosse arbeitet mit skulpturalen, typografischen und medienübergreifenden Ansätzen und nutzt Popkultur als zeitgenössisches Material. Ausgehend von Massenmedien, Werbung und Darstellungssystemen untersucht er, wie Bilder, Symbole und Narrative zirkulieren, Bedeutung erzeugen und kulturellen wie ökonomischen Wert gewinnen.\nSein partizipatives Projekt DIKTAT untersucht, wie digitale Inhalte unsere Wahrnehmung, Aufmerksamkeit und unser Denken prägen. Es wurde 2025 am Ernst Deutsch Theater und 2026 in den Deichtorhallen Hamburg präsentiert.\nBevor er sich vollständig der Kunst widmete, war Bosse rund 15 Jahre lang Mitgründer und Kreativgeschäftsführer der Berliner Kreativagentur DOJO.\nSeine Werke befinden sich unter anderem in der Boros Collection, der Yoram Roth Collection und der Sammlung der Galerie Johann König und werden in Medien wie Monopol, brand eins, Die Zeit, ARD, Highsnobiety und Hypebeast diskutiert.",
   },
-  { name: "Alexander Fehre", rolle: "Studio Alexander Fehre GmbH" },
-  ausJury2025("May-Britt Frank-Grosse"),
-  { name: "Ulrike Kunkel", rolle: "AIT" },
-  ausJury2025("Andreas Kurbos"),
-  { name: "Prof. Laurent Lacour", rolle: "Hauser Lacour/21TORR" },
+  {
+    name: "Alexander Fehre",
+    rolle: "Innenarchitekt, Studio Alexander Fehre GmbH",
+    links: [
+      { url: "https://www.alexanderfehre.de/", typ: "website" },
+      { url: "https://www.linkedin.com/in/alexander-fehre/", typ: "linkedin" },
+    ],
+  },
+  {
+    ...ausJury2025("May-Britt Frank-Grosse"),
+    rolle: "baunetz interior|design",
+    links: [
+      { url: "https://www.baunetz-id.de/", typ: "website" },
+      { url: "https://www.linkedin.com/in/may-britt-frank-grosse-9136115/", typ: "linkedin" },
+    ],
+  },
+  {
+    name: "Ulrike Kunkel",
+    rolle: "Stellv. Chefredakteurin AIT",
+    links: [
+      { url: "https://ait-xia-dialog.de/ait-home/", typ: "website" },
+      { url: "https://www.linkedin.com/in/ulrike-kunkel-2a247073/", typ: "linkedin" },
+    ],
+  },
+  {
+    ...ausJury2025("Andreas Kurbos"),
+    rolle: "studiokurbos GmbH",
+    links: [
+      { url: "https://www.kurbos.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/andreas-kurbos-2879027/", typ: "linkedin" },
+    ],
+  },
+  {
+    name: "Prof. Laurent Lacour",
+    rolle: "Hauser Lacour GmbH",
+    links: [
+      { url: "https://www.hauserlacour.de/", typ: "website" },
+      { url: "https://www.linkedin.com/in/prof-laurent-lacour-5740b817/", typ: "linkedin" },
+    ],
+  },
   {
     name: "Yijing Lu",
-    rolle: "Architektin, Mitglied der Geschäftsleitung ATELIER BRÜCKNER",
+    rolle: "Head of Finance & Operations, Atelier Brückner",
+    links: [
+      { url: "https://www.atelier-brueckner.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/yijing-lu-677b2ab4/", typ: "linkedin" },
+    ],
     statement:
       "Yijing Lu ist Architektin und Mitglied der Geschäftsleitung bei ATELIER BRÜCKNER. Ihre internationale Laufbahn führte sie von Wien über München bis nach Peking. Sie studierte Architektur an der Technischen Universität Wien und der Tongji University in Shanghai.\nSeit 2017 ist sie Teil von ATELIER BRÜCKNER und hat an zahlreichen internationalen Projekten mitgewirkt, darunter das Natural History Museum in Oslo, das Museum of the Future in Dubai und das Grand Egyptian Museum in Gizeh. Sie begegnet jeder neuen Aufgabe mit kreativen Lösungsansätzen und einer klaren Haltung zu Gestaltung und Umsetzung.\nNeben ihrer Tätigkeit bei ATELIER BRÜCKNER hält sie regelmäßig Vorträge und engagiert sie sich als Jurymitglied bei Designwettbewerben, unter anderem beim Designpreis Rheinland-Pfalz.\nBesonders am Herzen liegt ihr die Förderung junger Designtalente. Sie schätzt den frischen Blick der nächsten Generation, ihren Mut, Konventionen zu hinterfragen, und ihre Fähigkeit, mit neuen Perspektiven bestehende Denk- und Arbeitsweisen herauszufordern.\nStatement:\nIn einer Zeit, in der KI kreative Prozesse und Arbeitsweisen grundlegend verändert, ist es wichtiger denn je, junge Talente in ihrem eigenständigen kreativen Denken zu stärken, unkonventionelle Ideen zu fördern, sie zu ermutigen, Bestehendes zu hinterfragen, und den zwischenmenschlichen Austausch zu stärken.",
   },
   { name: "Eva Marguerre", rolle: "Studio Besau Marguerre" },
-  ausJury2025("Nils Holger Moormann"),
-  ausJury2025("Johanna Neves Pimenta"),
-  { name: "Gerd Richter", rolle: "Bauwirtschaft bei NFG Gruppe" },
-  { name: "Hannes Riehle", rolle: "RIEHLE KOETH Architekten" },
-  ausJury2025("Dr. Katrin Schlecht"),
-  { name: "Carolin Schmitt", rolle: "Principal Design Researcher at PHOENIX" },
-  { name: "Matthias Siegert", rolle: "Geschäftsführer VONM" },
-  ausJury2025("Prof. Jürgen Späth"),
-  ausJury2025("Prof. Andreas Uebele"),
-  { name: "Julia Voigtländer", rolle: "German Design Council" },
+  {
+    ...ausJury2025("Nils Holger Moormann"),
+    rolle: "Nils Holger Moormann Art Direction",
+    links: [
+      { url: "https://nhm-ad.de/", typ: "website" },
+      { url: "https://www.linkedin.com/company/nils-holger-moormann-gmbh/", typ: "linkedin" },
+    ],
+  },
+  {
+    ...ausJury2025("Johanna Neves Pimenta"),
+    rolle: "Chefredakteurin md",
+    links: [
+      { url: "https://www.md-mag.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/johanna-neves-pimenta/", typ: "linkedin" },
+    ],
+  },
+  {
+    name: "Gerd Richter",
+    rolle: "Key Account Manager Bauwirtschaft, NFG Gruppe",
+    links: [{ url: "https://www.nfg-gruppe.de", typ: "website" }],
+  },
+  {
+    name: "Hannes Riehle",
+    rolle: "Geschäftsführer RIEHLE KOETH Architekten",
+    links: [{ url: "https://riehlekoeth.com/de", typ: "website" }],
+  },
+  {
+    ...ausJury2025("Dr. Katrin Schlecht"),
+    rolle: "Vorstandsvorsitzende Karl Schlecht Stiftung",
+    links: [{ url: "https://www.ksg-stiftung.de/katrin-schlecht_profil", typ: "website" }],
+  },
+  {
+    name: "Carolin Schmitt",
+    rolle: "Principal Researcher & Strategist PHOENIX Design",
+    links: [
+      { url: "https://www.phoenixdesign.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/carolin-schmitt-7290a3116/", typ: "linkedin" },
+    ],
+  },
+  {
+    name: "Matthias Siegert",
+    rolle: "Geschäftsführer VON M",
+    links: [
+      { url: "https://vonm.de", typ: "website" },
+      { url: "https://www.linkedin.com/in/matthias-siegert-b50aa85a/", typ: "linkedin" },
+    ],
+  },
+  {
+    ...ausJury2025("Prof. Jürgen Späth"),
+    rolle: "ZHdK",
+    links: [
+      { url: "https://www.zhdk.ch/person/prof-juergen-spaeth-11062", typ: "website" },
+      { url: "https://www.linkedin.com/in/j%C3%BCrgen-sp%C3%A4th-6557481/", typ: "linkedin" },
+    ],
+  },
+  {
+    ...ausJury2025("Prof. Andreas Uebele"),
+    rolle: "büro uebele",
+    links: [
+      { url: "https://www.uebele.com", typ: "website" },
+      { url: "https://www.linkedin.com/in/andreas-uebele-89793295/", typ: "linkedin" },
+    ],
+  },
+  {
+    name: "Julia Voigtländer",
+    rolle: "German Design Council",
+    links: [
+      { url: "https://www.german-design-council.de", typ: "website" },
+      { url: "https://www.linkedin.com/in/julia-voigtl%C3%A4nder-127a04181/", typ: "linkedin" },
+    ],
+  },
 ];
 
 export const jahrgaenge = ["2025", "2023", "2021", "2019"];

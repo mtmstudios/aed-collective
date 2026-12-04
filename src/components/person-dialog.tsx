@@ -39,6 +39,31 @@ export function initialen(name: string) {
     .join("");
 }
 
+const linkReihenfolge = { website: 0, linkedin: 1, instagram: 2 } as const;
+
+/** Kontakt-Links: Website zuerst, dann LinkedIn/Instagram; altes `link` als Website. */
+export function personLinks(person: Person) {
+  const links = person.links?.length
+    ? person.links
+    : person.link
+      ? [{ url: person.link, typ: "website" as const }]
+      : [];
+  const sortiert = [...links].sort((a, b) => linkReihenfolge[a.typ] - linkReihenfolge[b.typ]);
+  const websites = sortiert.filter((l) => l.typ === "website").length;
+  return sortiert.map((l) => {
+    let label: string =
+      l.typ === "linkedin" ? "LinkedIn" : l.typ === "instagram" ? "Instagram" : "Website";
+    if (l.typ === "website" && websites > 1) {
+      try {
+        label = new URL(l.url).hostname.replace(/^www\./, "");
+      } catch {
+        /* Label bleibt „Website“ */
+      }
+    }
+    return { url: l.url, label };
+  });
+}
+
 export function PersonDialog({
   person,
   children,
@@ -94,15 +119,21 @@ export function PersonDialog({
             {person.email && (
               <MailLink adresse={person.email} className="meta mt-6 inline-flex link-underline" />
             )}
-            {person.link && (
-              <a
-                href={person.link}
-                target="_blank"
-                rel="noreferrer"
-                className="meta mt-4 block link-underline"
-              >
-                Website besuchen
-              </a>
+            {personLinks(person).length > 0 && (
+              <ul className="mt-4 space-y-1">
+                {personLinks(person).map((l) => (
+                  <li key={l.url}>
+                    <a
+                      href={l.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="meta link-underline"
+                    >
+                      {l.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </div>
