@@ -92,14 +92,14 @@ function ProgrammPage() {
 
       <section className="shell" aria-label="Filter nach Format">
         <div className="flex flex-wrap items-center gap-x-7 gap-y-3 py-5">
-          {["Alle", ...eventFormate].map((f) => (
+          {["Alle", "aed STUDIO", ...eventFormate].map((f) => (
             <button
               key={f}
               type="button"
               onClick={() => {
                 setFilter(f);
                 // Ohne kommende Termine zeigt nur das Archiv die passenden Artikel.
-                if (f !== "Alle") setArchivOffen(true);
+                if (f !== "Alle" && f !== "aed STUDIO") setArchivOffen(true);
               }}
               aria-pressed={filter === f}
               className={`font-sans text-xs font-medium uppercase tracking-[0.14em] transition-colors ${
@@ -115,6 +115,7 @@ function ProgrammPage() {
       </section>
 
       {/* Neues Format: aed STUDIO an erster Stelle */}
+      {(filter === "Alle" || filter === "aed STUDIO") && (
       <section className="shell topic-rule py-12 md:py-16" aria-labelledby="studio-titel">
         <article className="grid gap-x-8 gap-y-8 md:grid-cols-12">
           <div className="md:col-span-12">
@@ -162,7 +163,9 @@ function ProgrammPage() {
           </div>
         </article>
       </section>
+      )}
 
+      {filter !== "aed STUDIO" && (
       <section className="shell topic-rule py-12 md:py-16" aria-labelledby="kommend-titel">
         <SectionTitle id="kommend-titel" titel="Kommende Termine" />
         {kommend.length === 0 ? (
@@ -227,7 +230,9 @@ function ProgrammPage() {
           </>
         )}
       </section>
+      )}
 
+      {filter !== "aed STUDIO" && (
       <section className="bleed programm-archiv bg-brand" aria-labelledby="archiv-titel">
         <div className="shell py-14 md:py-20">
           <p id="archiv-titel" className="eyebrow-muted">
@@ -297,6 +302,7 @@ function ProgrammPage() {
           </div>
         </div>
       </section>
+      )}
     </>
   );
 }
