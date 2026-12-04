@@ -122,7 +122,7 @@ function ProgrammPage() {
             <h2 id="studio-titel" className="display-md mt-2">
               aed STUDIO – ein Raum für Kunst und Gestaltung
             </h2>
-            <div className="mt-4 grid gap-6 sm:grid-cols-2">
+            <div className="mt-4 space-y-4">
               <p>Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
               <div className="space-y-4">
                 <p>
