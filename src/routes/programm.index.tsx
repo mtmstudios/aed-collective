@@ -48,15 +48,21 @@ function ProgrammPage() {
     [],
   );
 
-  const { kommend, archiv } = useMemo(() => {
+  const { kommend, letzte, archiv } = useMemo(() => {
     const heute = new Date().toISOString().slice(0, 10);
+    const grenzeDatum = new Date();
+    grenzeDatum.setMonth(grenzeDatum.getMonth() - 2);
+    const grenze = grenzeDatum.toISOString().slice(0, 10);
     const gefiltert = events.filter((e) => filter === "Alle" || e.format === filter);
     return {
       kommend: gefiltert
         .filter((e) => e.datum >= heute)
         .sort((a, b) => a.datum.localeCompare(b.datum)),
+      letzte: gefiltert
+        .filter((e) => e.datum < heute && e.datum >= grenze)
+        .sort((a, b) => b.datum.localeCompare(a.datum)),
       archiv: gefiltert
-        .filter((e) => e.datum < heute)
+        .filter((e) => e.datum < grenze)
         .sort((a, b) => b.datum.localeCompare(a.datum)),
     };
   }, [filter]);
@@ -238,13 +244,23 @@ function ProgrammPage() {
           <p id="archiv-titel" className="eyebrow-muted">
             Archiv
           </p>
+          <h2 className="display-sm mt-4 px-6 py-4">Letzte 2 Monate</h2>
+          {letzte.length > 0 ? (
+            <div className="mt-6 mb-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+              {letzte.map((e) => (
+                <EventCard key={e.slug} event={e} />
+              ))}
+            </div>
+          ) : (
+            <p className="mb-10 px-6 text-muted-foreground">In den letzten zwei Monaten gab es keine Termine.</p>
+          )}
           <button
             type="button"
             onClick={() => setArchivOffen((v) => !v)}
             aria-expanded={archivOffen}
             className="mt-4 flex w-full items-baseline justify-between gap-4 rounded-full px-6 py-4 text-left transition-colors hover:bg-white"
           >
-            <h2 className="display-sm">Letzte Termine</h2>
+            <h2 className="display-sm">Termine davor</h2>
             <span className="eyebrow shrink-0">
               {archivOffen ? "Schließen" : `${archiv.length} Termine`}
             </span>
