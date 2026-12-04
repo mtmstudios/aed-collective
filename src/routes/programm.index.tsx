@@ -122,9 +122,6 @@ function ProgrammPage() {
             <h2 id="studio-titel" className="display-md mt-2">
               aed STUDIO – ein Raum für Kunst und Gestaltung
             </h2>
-            <p className="meta mt-2">
-              05. Dezember 2026 bis zum 28. Februar 2027 · Christophstr. 6, 70178 Stuttgart
-            </p>
             <div className="mt-4 grid gap-6 sm:grid-cols-2">
               <p>Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und Gestaltungsschaffende genau das aus.</p>
               <div className="space-y-4">
