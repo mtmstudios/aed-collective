@@ -117,7 +117,7 @@ function ProgrammPage() {
       {/* Neues Format: aed STUDIO an erster Stelle */}
       <section className="shell topic-rule py-12 md:py-16" aria-labelledby="studio-titel">
         <article className="grid gap-x-8 gap-y-8 md:grid-cols-12">
-          <div className="md:col-span-6">
+          <div className="md:col-span-12">
             <p className="eyebrow">Neues Format</p>
             <h2 id="studio-titel" className="display-md mt-2">
               aed STUDIO – ein Raum für Kunst und Gestaltung
@@ -138,7 +138,8 @@ function ProgrammPage() {
                 <p>Öffnungszeiten: Di – Fr 11:00 – 18:00 Uhr</p>
               </div>
             </div>
-            <div className="mt-8">
+          </div>
+          <div className="md:col-span-6">
               <div className="relative aspect-4/3 bg-muted">
               <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
               <Bild
@@ -148,7 +149,6 @@ function ProgrammPage() {
                 decoding="async"
                 className="h-full w-full object-cover object-[50%_77%]"
               />
-            </div>
             </div>
           </div>
           <div className="md:col-span-6">
