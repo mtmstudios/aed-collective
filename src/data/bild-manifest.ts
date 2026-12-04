@@ -497,6 +497,19 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "public/bilder/event/erinnerungskultur-im-oeffentlichen-raum.webp",
+    "dateiname": "erinnerungskultur-im-oeffentlichen-raum.webp",
+    "kategorie": "event",
+    "jahrgang": null,
+    "url": "/bilder/event/erinnerungskultur-im-oeffentlichen-raum.webp",
+    "breite": 1284,
+    "hoehe": 1276,
+    "verwendungen": [
+      "Daten bilder",
+      "Daten site"
+    ]
+  },
+  {
     "pfad": "public/bilder/event/experimentierfeld-der-moderne-der-uni-campus-in-stuttgart-va.webp",
     "dateiname": "experimentierfeld-der-moderne-der-uni-campus-in-stuttgart-va.webp",
     "kategorie": "event",
@@ -655,8 +668,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "breite": 1600,
     "hoehe": 1200,
     "verwendungen": [
-      "Daten bilder",
-      "Daten site"
+      "Daten bilder"
     ]
   },
   {

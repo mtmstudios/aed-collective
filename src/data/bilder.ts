@@ -58,7 +58,7 @@ export const eventBilder: Record<string, string> = {
   // wie der Auftakt am 21.10.: Für diesen Abend gibt es noch kein eigenes,
   // freigegebenes Foto. Weil beide auf dieselbe Datei zeigen, gilt ein später
   // eingetragener Bildnachweis automatisch für beide Seiten.
-  "erinnerungskultur-im-oeffentlichen-raum": "/bilder/event/barrierefreie-leitsysteme.webp",
+  "erinnerungskultur-im-oeffentlichen-raum": "/bilder/event/erinnerungskultur-im-oeffentlichen-raum.webp",
   "fassaden-beschreiben": "/bilder/event/fassaden-beschreiben.webp",
   "groundbreaking-future": "/bilder/event/groundbreaking-future.webp",
   "gruener-bauen-geht-doch": "/bilder/event/gruener-bauen-geht-doch.webp",
