@@ -19,9 +19,8 @@ import {
   pruefeGeburtsdatum,
   schlussFormatiert,
 } from "@/config/neuland-einreichung";
+import { heuteISO } from "@/lib/termine";
 
-/** Heute als JJJJ-MM-TT – begrenzt die Datumsauswahl nach oben. */
-const HEUTE = new Date().toISOString().slice(0, 10);
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -372,7 +371,7 @@ function EinreichungPage() {
                   >
                     <Input
                       type="date"
-                      max={HEUTE}
+                      max={heuteISO()}
                       value={form.geburtsdatum}
                       onChange={(e) => set("geburtsdatum", e.target.value)}
                     />

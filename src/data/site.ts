@@ -48,6 +48,14 @@ export type EventItem = {
   slug: string;
   titel: string;
   datum: string; // ISO
+  /**
+   * Letzter Tag bei mehrtägigen Formaten (Ausstellung, Reihe, Fest über ein
+   * Wochenende), ISO. Ohne Angabe gilt `datum` als einziger Tag. Startseite
+   * und Programm führen den Termin bis einschließlich dieses Tages unter den
+   * anstehenden – sonst fiele eine laufende Ausstellung am zweiten Tag ins
+   * Archiv.
+   */
+  datumEnde?: string;
   uhrzeit?: string;
   ort: string;
   format: (typeof eventFormate)[number];
@@ -55,6 +63,19 @@ export type EventItem = {
   text: string;
   anmeldung?: string;
 };
+
+/**
+ * Laufzeit des aed STUDIO in der Christophstr. 6.
+ *
+ * Startseite und Programm zeigen den Studio-Block nur, solange die Ausstellung
+ * läuft; danach fällt er von allein weg. Für die nächste Ausstellung hier die
+ * neuen Daten eintragen – an zwei Stellen im Code muss dafür nichts geändert
+ * werden, auch die angezeigten Datumszeilen hängen an diesen Werten.
+ */
+export const aedStudio = {
+  von: "2026-12-05",
+  bis: "2027-02-28",
+} as const;
 
 export const events: EventItem[] = [
   {

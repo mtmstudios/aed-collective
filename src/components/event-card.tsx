@@ -12,6 +12,13 @@ export function formatDatum(iso: string) {
   });
 }
 
+/** Datumszeile eines Termins – bei mehrtägigen Formaten als Zeitraum. */
+export function formatZeitraum(event: EventItem) {
+  return event.datumEnde
+    ? `${formatDatum(event.datum)} – ${formatDatum(event.datumEnde)}`
+    : formatDatum(event.datum);
+}
+
 export function EventCard({ event, gross = false }: { event: EventItem; gross?: boolean }) {
   const bild = eventBilder[event.slug];
 
@@ -36,7 +43,7 @@ export function EventCard({ event, gross = false }: { event: EventItem; gross?: 
         <p className="eyebrow mt-4">{event.format}</p>
         <h3 className={`mt-2 ${gross ? "display-md" : "display-sm min-h-[2lh]"}`}>{event.titel}</h3>
         <p className="meta mt-2">
-          <time dateTime={event.datum}>{formatDatum(event.datum)}</time>
+          <time dateTime={event.datum}>{formatZeitraum(event)}</time>
           {" · "}
           {event.ort}
         </p>

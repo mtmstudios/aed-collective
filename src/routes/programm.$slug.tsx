@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, CalendarPlus } from "lucide-react";
 import { events } from "@/data/site";
 import { eventBilder } from "@/data/bilder";
-import { formatDatum } from "@/components/event-card";
+import { formatZeitraum } from "@/components/event-card";
 import { BildCredit } from "@/components/bild-credit";
 import { Bild } from "@/components/bild";
 import { absolut } from "@/lib/adresse";
@@ -47,6 +47,7 @@ export const Route = createFileRoute("/programm/$slug")({
             "@type": "Event",
             name: event.titel,
             startDate: event.datum,
+            ...(event.datumEnde ? { endDate: event.datumEnde } : {}),
             eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
             location: { "@type": "Place", name: event.ort },
             description: event.teaser,
@@ -64,6 +65,11 @@ function icalHref(slug: string) {
   const event = findEvent(slug);
   if (!event) return "#";
   const d = event.datum.replaceAll("-", "");
+  // DTEND ist bei Ganztagsterminen exklusiv: der Tag nach dem letzten Tag.
+  // Ohne datumEnde bleibt DTEND weg, dann gilt der Termin als eintägig.
+  const ende = event.datumEnde ? new Date(`${event.datumEnde}T12:00:00Z`) : undefined;
+  if (ende) ende.setUTCDate(ende.getUTCDate() + 1);
+  const dEnde = ende?.toISOString().slice(0, 10).replaceAll("-", "");
   const ics = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
@@ -71,6 +77,7 @@ function icalHref(slug: string) {
     "BEGIN:VEVENT",
     `UID:${slug}@aed-stuttgart.de`,
     `DTSTART;VALUE=DATE:${d}`,
+    ...(dEnde ? [`DTEND;VALUE=DATE:${dEnde}`] : []),
     `SUMMARY:${event.titel}`,
     `LOCATION:${event.ort}`,
     `DESCRIPTION:${event.teaser}`,
@@ -90,7 +97,7 @@ function EventDetail() {
         <p className="eyebrow">{event.format}</p>
         <h1 className="display-lg mx-auto mt-5 max-w-4xl">{event.titel}</h1>
         <p className="meta mt-5">
-          <time dateTime={event.datum}>{formatDatum(event.datum)}</time>
+          <time dateTime={event.datum}>{formatZeitraum(event)}</time>
           {event.uhrzeit && `, ${event.uhrzeit} Uhr`}
           {" · "}
           {event.ort}
