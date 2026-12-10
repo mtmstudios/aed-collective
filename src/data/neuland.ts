@@ -253,6 +253,12 @@ export const jury2027: {
   {
     name: "Prof. Dr. rer. nat. habil. Arnd Engeln",
     rolle: "Institute for Mobility and Digital Innovation, HdM",
+    links: [
+      {
+        url: "https://hdm-stuttgart.de/hochschule/forschung/aktuelle-forschung-an-der-hdm/inspire/",
+        typ: "website",
+      },
+    ],
   },
   {
     name: "Alexander Fehre",
