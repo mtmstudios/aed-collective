@@ -255,6 +255,10 @@ export const jury2027: {
     rolle: "Institute for Mobility and Digital Innovation, HdM",
     links: [
       {
+        url: "https://www.medienmaster.de/institute-for-mobility-and-digital-innovation-alt/",
+        typ: "website",
+      },
+      {
         url: "https://hdm-stuttgart.de/hochschule/forschung/aktuelle-forschung-an-der-hdm/inspire/",
         typ: "website",
       },
