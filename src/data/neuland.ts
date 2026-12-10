@@ -320,7 +320,10 @@ export const jury2027: {
   {
     name: "Gerd Richter",
     rolle: "Key Account Manager Bauwirtschaft, NFG Gruppe",
-    links: [{ url: "https://www.nfg-gruppe.de", typ: "website" }],
+    links: [
+      { url: "https://www.nfg-gruppe.de", typ: "website" },
+      { url: "https://www.linkedin.com/in/gerd-richter-758b27134/", typ: "linkedin" },
+    ],
   },
   {
     name: "Hannes Riehle",
