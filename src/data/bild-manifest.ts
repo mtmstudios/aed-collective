@@ -24,6 +24,17 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/a59f815c-3637-405f-a4ad-b19447f840ee/arnd-engeln-portraet.png",
+    "dateiname": "dr-arnd-engeln-portraet.png",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/a59f815c-3637-405f-a4ad-b19447f840ee/arnd-engeln-portraet.png",
+    "verwendungen": [
+      "Daten bilder",
+      "Daten bildnachweise"
+    ]
+  },
+  {
     "pfad": "public/bilder/event/100-jahre-frei-otto-vergangenheit-gegenwart-und-zukunft-des.webp",
     "dateiname": "100-jahre-frei-otto-vergangenheit-gegenwart-und-zukunft-des.webp",
     "kategorie": "event",

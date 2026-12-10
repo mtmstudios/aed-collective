@@ -1,4 +1,5 @@
 import { BILD_MANIFEST } from "@/data/bild-manifest";
+import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
 // Originaldateien wurden heruntergeladen, zugeschnitten und als WebP unter /public/bilder abgelegt.
@@ -9,6 +10,7 @@ export const personenBilder: Record<string, string> = {
   "dina-gallo": "/bilder/person/dina-gallo.webp",
   "dr-frank-heinlein": "/bilder/person/dr-frank-heinlein.webp",
   "dr-katrin-schlecht": katrinSchlechtPortraet.url,
+  "prof-dr-rer-nat-habil-arnd-engeln": arndEngelnPortraet.url,
   "dr-petra-kiedaisch": "/bilder/person/dr-petra-kiedaisch.webp",
   "dr-ulrike-groos": "/bilder/person/dr-ulrike-groos.webp",
   "frank-seeger": "/bilder/person/frank-seeger.webp",

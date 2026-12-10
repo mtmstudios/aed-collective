@@ -67,7 +67,7 @@ for (const [ordner, kategorie, jahrgang] of publicOrdner) {
 }
 
 const cdnPortraets = walk(join(ROOT, "src/assets")).filter(
-  (datei) => datei.endsWith(".asset.json") && basename(datei).startsWith("dr-katrin-schlecht-"),
+  (datei) => datei.endsWith(".asset.json") && (basename(datei).startsWith("dr-katrin-schlecht-") || basename(datei).startsWith("dr-arnd-engeln-")),
 );
 for (const datei of [...walk(join(ROOT, "src/assets/cover")), ...cdnPortraets]) {
   if (!datei.endsWith(".asset.json")) continue;
