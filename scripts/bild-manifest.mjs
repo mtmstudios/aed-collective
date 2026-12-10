@@ -66,14 +66,17 @@ for (const [ordner, kategorie, jahrgang] of publicOrdner) {
   }
 }
 
-for (const datei of walk(join(ROOT, "src/assets/cover"))) {
+const cdnPortraets = walk(join(ROOT, "src/assets")).filter(
+  (datei) => datei.endsWith(".asset.json") && basename(datei).startsWith("dr-katrin-schlecht-"),
+);
+for (const datei of [...walk(join(ROOT, "src/assets/cover")), ...cdnPortraets]) {
   if (!datei.endsWith(".asset.json")) continue;
   const meta = JSON.parse(readFileSync(datei, "utf8"));
   const rel = datei.slice(ROOT.length + 1).replace(/\.asset\.json$/, "");
   eintraege.push({
-    pfad: rel,
+    pfad: cdnPortraets.includes(datei) ? meta.url : rel,
     dateiname: basename(rel),
-    kategorie: "cover",
+    kategorie: cdnPortraets.includes(datei) ? "person" : "cover",
     jahrgang: null,
     url: meta.url,
   });

@@ -12,6 +12,18 @@ export type BildManifestEintrag = {
 
 export const BILD_MANIFEST: BildManifestEintrag[] = [
   {
+    "pfad": "/__l5e/assets-v1/0511178a-1455-4ae2-b46d-67cedfc966b4/dr-katrin-schlecht-annette-koroll.png",
+    "dateiname": "dr-katrin-schlecht-annette-koroll.png",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/0511178a-1455-4ae2-b46d-67cedfc966b4/dr-katrin-schlecht-annette-koroll.png",
+    "verwendungen": [
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
+    ]
+  },
+  {
     "pfad": "public/bilder/event/100-jahre-frei-otto-vergangenheit-gegenwart-und-zukunft-des.webp",
     "dateiname": "100-jahre-frei-otto-vergangenheit-gegenwart-und-zukunft-des.webp",
     "kategorie": "event",
@@ -219,7 +231,10 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/event/aed-studio-form-of-play.webp",
     "breite": 720,
     "hoehe": 1080,
-    "verwendungen": []
+    "verwendungen": [
+      "Seite /",
+      "Seite /programm"
+    ]
   },
   {
     "pfad": "public/bilder/event/ai-vs-creative-intelligence-die-zukunft-der-kreativbranche.webp",
@@ -1112,9 +1127,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/person/dr-katrin-schlecht.webp",
     "breite": 900,
     "hoehe": 1125,
-    "verwendungen": [
-      "Daten bilder"
-    ]
+    "verwendungen": []
   },
   {
     "pfad": "public/bilder/person/dr-petra-kiedaisch.webp",
@@ -1442,7 +1455,9 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "breite": 900,
     "hoehe": 842,
     "verwendungen": [
-      "Daten bilder"
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
     ]
   },
   {

@@ -1,4 +1,5 @@
 import { createContext, createElement, useContext, type ReactNode } from "react";
+import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 
 /**
  * Bildangaben der Website, gepflegt im Bildverzeichnis unter
@@ -15,6 +16,7 @@ import { createContext, createElement, useContext, type ReactNode } from "react"
 /** Bestätigte Nachweise bleiben auch bei einem Ausfall des Bildverzeichnisses sichtbar. */
 export const bildnachweise: Record<string, string> = {
   "/bilder/person/prof-lucio-blandini.webp": "Janine Kyofsky",
+  [katrinSchlechtPortraet.url]: "Annette Koroll",
 };
 
 type Freigaben = { nachweise: Record<string, string>; gesperrt: Set<string> };
