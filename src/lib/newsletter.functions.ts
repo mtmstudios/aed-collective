@@ -12,7 +12,7 @@ import { z } from "zod";
  * (Double-Opt-in). Genau das sagt das Formular den Leuten auch zu.
  *
  * Umgebungsvariablen:
- *   MAILCHIMP_API_KEY   Schlüssel aus dem Mailchimp-Konto, endet auf "-us21"
+ *   MAILCHIMP_API_KEY   Schlüssel aus dem Mailchimp-Konto, endet auf "-us1"
  *                       oder ähnlich – daraus ergibt sich der Serverstandort
  *   MAILCHIMP_LIST_ID   Kennung der Zielgruppe („Audience")
  *   MAILCHIMP_BASIS_URL nur für Prüfläufe, sonst nicht setzen

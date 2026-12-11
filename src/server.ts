@@ -63,14 +63,29 @@ function mitSchutzAngaben(antwort: Response): Response {
  * CompressionStream arbeitet den Datenstrom mit, statt ihn erst vollständig zu
  * sammeln. Das serverseitige Rendern bleibt dadurch fließend; die erste
  * Bildschirmseite steht weiterhin, bevor der Rest fertig ist.
+ *
+ * Nur auf ausdrückliche Ansage: SSR_GZIP=1. Selbst zu packen ist nur dort
+ * richtig, wo nachweislich nichts davor komprimiert – das ist allein der
+ * Hetzner-Betrieb, und dort steht die Variable gesetzt. Überall sonst sitzt
+ * ein fremder Vermittler dazwischen: Lovables Vorschau reicht den Hinweis
+ * "content-encoding: gzip" nicht weiter, der Browser bekommt die gepackten
+ * Bytes als Text ausgezeichnet und zeigt statt der Seite Zeichensalat
+ * (beginnend mit den gzip-Kennbytes 1f 8b). Dasselbe gilt für jedes künftige
+ * CDN, das von sich aus komprimiert. Standardmäßig aus heißt deshalb: überall
+ * heil, und schnell genau dort, wo wir die Kette kennen.
  */
 const PACKBARE_TYPEN = /^(text\/|application\/(json|javascript|xml)|image\/svg)/i;
+
+function gzipErwuenscht(): boolean {
+  return process.env["SSR_GZIP"] === "1";
+}
 
 function nimmtGzipAn(request: Request): boolean {
   return /\bgzip\b/i.test(request.headers.get("accept-encoding") ?? "");
 }
 
 function gepackt(request: Request, antwort: Response): Response {
+  if (!gzipErwuenscht()) return antwort;
   if (!antwort.body) return antwort;
   if (antwort.headers.has("content-encoding")) return antwort;
   if (!nimmtGzipAn(request)) return antwort;
@@ -149,6 +164,13 @@ function pruefeUmgebung(): void {
     oeffentlich
       ? "[Start] Die Seite ist öffentlich. Keine Passwortsperre."
       : "[Start] Die Seite liegt hinter der Passwortsperre. Zum Freischalten SITE_OEFFENTLICH=1 setzen.",
+  );
+  // Ob selbst gepackt wird, gehört ins Log: fehlt die Variable im Betrieb,
+  // bleibt die Seite heil, geht aber rund viermal so groß über die Leitung.
+  console.log(
+    gzipErwuenscht()
+      ? "[Start] Seiten werden mit gzip gepackt ausgeliefert."
+      : "[Start] Seiten gehen ungepackt raus. Für den Hetzner-Betrieb SSR_GZIP=1 setzen.",
   );
   // Die Zugangsdaten stehen entweder in DATABASE_URL oder einzeln in den
   // PG*-Variablen – siehe lib/db.server.ts.
