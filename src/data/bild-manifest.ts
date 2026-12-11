@@ -36,6 +36,16 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/46d7e76f-e955-4d40-99d0-616772dbc6a8/frank-heinlein-portraet.jpeg",
+    "dateiname": "frank-heinlein-portraet.jpeg",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/46d7e76f-e955-4d40-99d0-616772dbc6a8/frank-heinlein-portraet.jpeg",
+    "verwendungen": [
+      "Daten bilder"
+    ]
+  },
+  {
     "pfad": "/__l5e/assets-v1/7ad1bdf6-76ad-46b8-aece-9ee07ffb1381/hand-jung-und-hungrig.jpg",
     "dateiname": "hand-jung-und-hungrig.jpg",
     "kategorie": "event",
@@ -65,7 +75,9 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "jahrgang": null,
     "url": "/__l5e/assets-v1/dc9015b3-80a8-4f3f-a675-3287e6ab1755/werner-sobek-portraet.jpg",
     "verwendungen": [
-      "Daten bilder"
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
     ]
   },
   {
@@ -1160,9 +1172,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/person/dr-frank-heinlein.webp",
     "breite": 900,
     "hoehe": 1125,
-    "verwendungen": [
-      "Daten bilder"
-    ]
+    "verwendungen": []
   },
   {
     "pfad": "public/bilder/person/dr-katrin-schlecht.webp",

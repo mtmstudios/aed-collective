@@ -3,6 +3,11 @@ import { strictEqual } from "node:assert";
 import { bildnachweis } from "./bildnachweise";
 import handFoto from "../assets/hand-jung-und-hungrig.jpg.asset.json";
 import wernerSobekPortraet from "../assets/werner-sobek-portraet.jpg.asset.json";
+import frankHeinleinPortraet from "../assets/frank-heinlein-portraet.jpeg.asset.json";
+
+test("das neue Porträt von Frank Heinlein ist Janine Kyofsky zugeordnet", () => {
+  strictEqual(bildnachweis(frankHeinleinPortraet.url), "Janine Kyofsky");
+});
 
 test("das neue Porträt von Werner Sobek ist Stylepark zugeordnet", () => {
   strictEqual(bildnachweis(wernerSobekPortraet.url), "Stylepark");

@@ -18,7 +18,7 @@ function Portraet({ person }: { person: Person }) {
               loading="lazy"
               decoding="async"
               draggable={false}
-              className="grayscale-hover h-full w-full object-cover"
+              className={`grayscale-hover h-full w-full object-cover ${person.slug === "frank-heinlein" ? "scale-90 object-[60%_50%]" : ""}`}
             />
             <BildCredit src={bild} />
           </>

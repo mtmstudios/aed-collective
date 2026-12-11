@@ -4,6 +4,7 @@ import milenaRomeroFoto from "@/assets/milena-romero-jung-und-hungrig.jpg.asset.
 import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
+import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
 // Originaldateien wurden heruntergeladen, zugeschnitten und als WebP unter /public/bilder abgelegt.
 
@@ -11,7 +12,7 @@ export const personenBilder: Record<string, string> = {
   "andreas-kurbos": "/bilder/person/andreas-kurbos.webp",
   "ben-kauffmann": "/bilder/person/ben-kauffmann.webp",
   "dina-gallo": "/bilder/person/dina-gallo.webp",
-  "dr-frank-heinlein": "/bilder/person/dr-frank-heinlein.webp",
+  "dr-frank-heinlein": frankHeinleinPortraet.url,
   "dr-katrin-schlecht": katrinSchlechtPortraet.url,
   "prof-dr-rer-nat-habil-arnd-engeln": arndEngelnPortraet.url,
   "dr-petra-kiedaisch": "/bilder/person/dr-petra-kiedaisch.webp",
