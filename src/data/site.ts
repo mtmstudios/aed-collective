@@ -79,6 +79,19 @@ export const aedStudio = {
 
 export const events: EventItem[] = [
   {
+    slug: "jung-und-hungrig-hand",
+    titel: "jung & hungrig: zu Gast bei H A N D",
+    datum: "2026-12-16",
+    uhrzeit: "19:00–21:00",
+    ort: "H A N D, Stuttgart",
+    format: "jung & hungrig",
+    teaser:
+      "Zu Gast bei H A N D: Das interdisziplinäre Designstudio von Valentin Alisch, Niklas Berlec und Tobias Hönow gibt Einblicke in seine experimentierfreudige Gestaltung.",
+    text: "Diesmal sind wir zu Gast bei H A N D. Das interdisziplinäre Designstudio wurde 2021 von Valentin Alisch, Niklas Berlec und Tobias Hönow gegründet. Die drei Absolventen der ABK Stuttgart gestalten visuelle Identitäten, Bücher, Printmedien und digitale Auftritte für Kund:innen aus Architektur, Kunst, Design und Wirtschaft. Für ihren experimentierfreudigen Umgang mit Typografie, Gestaltung und Produktion haben sie bereits zahlreiche nationale und internationale Auszeichnungen erhalten.\n\njung & hungrig ist mehr als ein Studiobesuch: Wir wollen Brücken bauen zwischen Nachwuchs und Profis, Erfahrungen teilen, Kontakte knüpfen und neue Perspektiven eröffnen. Besonders willkommen sind alle, die ihr Wissen, ihre Erfahrung oder ihr Netzwerk einbringen möchten. Und natürlich alle, die neugierig sind auf frische Ideen und spannende Köpfe!\n\nDie Veranstaltungsreihe wird mit freundlicher Unterstützung des Förderprogramms „Creative Connection“ der Wirtschaftsförderung der Stadt Stuttgart ermöglicht.",
+    anmeldung:
+      "https://eventfrog.de/de/p/kurse-seminare/kunst-kultur/jung-hungrig-zu-gast-bei-hand-international-stuttgart-7530693118632416419.html",
+  },
+  {
     slug: "jung-und-hungrig-milena-romero",
     titel: "jung & hungrig: zu Gast bei Milena Romero",
     datum: "2026-12-07",

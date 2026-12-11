@@ -1,6 +1,11 @@
 import { test } from "node:test";
 import { strictEqual } from "node:assert";
 import { bildnachweis } from "./bildnachweise";
+import handFoto from "../assets/hand-jung-und-hungrig.jpg.asset.json";
+
+test("das Foto für H A N D ist H A N D als Rechteinhaber zugeordnet", () => {
+  strictEqual(bildnachweis(handFoto.url), "H A N D");
+});
 import katrinSchlechtPortraet from "../assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 import milenaRomeroFoto from "../assets/milena-romero-jung-und-hungrig.jpg.asset.json";
 

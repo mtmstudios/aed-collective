@@ -70,7 +70,7 @@ const cdnPortraets = walk(join(ROOT, "src/assets")).filter(
   (datei) => datei.endsWith(".asset.json") && (basename(datei).startsWith("dr-katrin-schlecht-") || basename(datei).startsWith("dr-arnd-engeln-")),
 );
 const cdnEvents = walk(join(ROOT, "src/assets")).filter(
-  (datei) => datei.endsWith(".asset.json") && basename(datei).startsWith("milena-romero-"),
+  (datei) => datei.endsWith(".asset.json") && (basename(datei).startsWith("milena-romero-") || basename(datei).startsWith("hand-jung-und-hungrig")),
 );
 for (const datei of [...walk(join(ROOT, "src/assets/cover")), ...cdnPortraets, ...cdnEvents]) {
   if (!datei.endsWith(".asset.json")) continue;

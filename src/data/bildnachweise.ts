@@ -1,4 +1,5 @@
 import { createContext, createElement, useContext, type ReactNode } from "react";
+import handFoto from "@/assets/hand-jung-und-hungrig.jpg.asset.json";
 import milenaRomeroFoto from "@/assets/milena-romero-jung-und-hungrig.jpg.asset.json";
 import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
@@ -17,6 +18,7 @@ import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.p
 
 /** Bestätigte Nachweise bleiben auch bei einem Ausfall des Bildverzeichnisses sichtbar. */
 export const bildnachweise: Record<string, string> = {
+  [handFoto.url]: "H A N D",
   [milenaRomeroFoto.url]: "Martin Sigmund",
   "/bilder/person/prof-lucio-blandini.webp": "Janine Kyofsky",
   [katrinSchlechtPortraet.url]: "Annette Koroll",

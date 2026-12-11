@@ -1,4 +1,6 @@
 # Aufgaben
+- [x] H A N D am 16. Dezember 2026, 19:00–21:00 Uhr, mit Text, Foto und Eventfrog-Anmeldung ergänzen und prüfen.
+- [x] Bildnachweis „© H A N D“ anzeigen, im Bildverzeichnis erfassen und prüfen.
 - [x] Milena Romero als jung-&-hungrig-Beitrag im Archiv „Letzte Monate“ anlegen und prüfen.
 - [x] Foto mit Martin Sigmund als Bildnachweis anzeigen und im Bildverzeichnis erfassen.
 - [x] Abschließend prüfen und speichern; nicht veröffentlichen.

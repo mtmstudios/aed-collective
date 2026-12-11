@@ -1,4 +1,5 @@
 import { BILD_MANIFEST } from "@/data/bild-manifest";
+import handFoto from "@/assets/hand-jung-und-hungrig.jpg.asset.json";
 import milenaRomeroFoto from "@/assets/milena-romero-jung-und-hungrig.jpg.asset.json";
 import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
@@ -49,6 +50,7 @@ export const personenBilder: Record<string, string> = {
 };
 
 export const eventBilder: Record<string, string> = {
+  "jung-und-hungrig-hand": handFoto.url,
   "jung-und-hungrig-milena-romero": milenaRomeroFoto.url,
   "3d-druck-wohin-geht-die-reise": "/bilder/event/3d-druck-wohin-geht-die-reise.webp",
   "aed-drinks-vins": "/bilder/event/aed-drinks-vins.webp",
