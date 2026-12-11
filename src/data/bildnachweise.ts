@@ -3,6 +3,7 @@ import handFoto from "@/assets/hand-jung-und-hungrig.jpg.asset.json";
 import milenaRomeroFoto from "@/assets/milena-romero-jung-und-hungrig.jpg.asset.json";
 import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
+import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 
 /**
  * Bildangaben der Website, gepflegt im Bildverzeichnis unter
@@ -18,6 +19,7 @@ import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.p
 
 /** Bestätigte Nachweise bleiben auch bei einem Ausfall des Bildverzeichnisses sichtbar. */
 export const bildnachweise: Record<string, string> = {
+  [wernerSobekPortraet.url]: "Stylepark",
   [handFoto.url]: "H A N D",
   [milenaRomeroFoto.url]: "Martin Sigmund",
   "/bilder/person/prof-lucio-blandini.webp": "Janine Kyofsky",

@@ -59,6 +59,16 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/dc9015b3-80a8-4f3f-a675-3287e6ab1755/werner-sobek-portraet.jpg",
+    "dateiname": "werner-sobek-portraet.jpg",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/dc9015b3-80a8-4f3f-a675-3287e6ab1755/werner-sobek-portraet.jpg",
+    "verwendungen": [
+      "Daten bilder"
+    ]
+  },
+  {
     "pfad": "public/bilder/event/100-jahre-frei-otto-vergangenheit-gegenwart-und-zukunft-des.webp",
     "dateiname": "100-jahre-frei-otto-vergangenheit-gegenwart-und-zukunft-des.webp",
     "kategorie": "event",
@@ -1453,9 +1463,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/person/prof-dr-dr-e-h-dr-h-c-werner-sobek.webp",
     "breite": 900,
     "hoehe": 1125,
-    "verwendungen": [
-      "Daten bilder"
-    ]
+    "verwendungen": []
   },
   {
     "pfad": "public/bilder/person/prof-dr-phil-stephan-trueby.webp",

@@ -2,6 +2,11 @@ import { test } from "node:test";
 import { strictEqual } from "node:assert";
 import { bildnachweis } from "./bildnachweise";
 import handFoto from "../assets/hand-jung-und-hungrig.jpg.asset.json";
+import wernerSobekPortraet from "../assets/werner-sobek-portraet.jpg.asset.json";
+
+test("das neue Porträt von Werner Sobek ist Stylepark zugeordnet", () => {
+  strictEqual(bildnachweis(wernerSobekPortraet.url), "Stylepark");
+});
 
 test("das Foto für H A N D ist H A N D als Rechteinhaber zugeordnet", () => {
   strictEqual(bildnachweis(handFoto.url), "H A N D");

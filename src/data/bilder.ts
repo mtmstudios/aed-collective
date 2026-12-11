@@ -3,6 +3,7 @@ import handFoto from "@/assets/hand-jung-und-hungrig.jpg.asset.json";
 import milenaRomeroFoto from "@/assets/milena-romero-jung-und-hungrig.jpg.asset.json";
 import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
+import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
 // Originaldateien wurden heruntergeladen, zugeschnitten und als WebP unter /public/bilder abgelegt.
 
@@ -39,7 +40,7 @@ export const personenBilder: Record<string, string> = {
   "peter-scheerer": "/bilder/person/peter-scheerer.webp",
   "petra-stephan": "/bilder/person/petra-stephan.webp",
   "prof-andreas-uebele": "/bilder/person/prof-andreas-uebele.webp",
-  "prof-dr-dr-e-h-dr-h-c-werner-sobek": "/bilder/person/prof-dr-dr-e-h-dr-h-c-werner-sobek.webp",
+  "prof-dr-dr-e-h-dr-h-c-werner-sobek": wernerSobekPortraet.url,
   "prof-dr-phil-stephan-trueby": "/bilder/person/prof-dr-phil-stephan-trueby.webp",
   "prof-juergen-spaeth": "/bilder/person/prof-juergen-spaeth.webp",
   "prof-lucio-blandini": "/bilder/person/prof-lucio-blandini.webp",

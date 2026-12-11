@@ -1,4 +1,5 @@
 # Aufgaben
+- [x] Werner Sobeks Porträt ersetzen, „© Stylepark“ ergänzen und im Bildverzeichnis erfassen; prüfen und nicht veröffentlichen.
 - [x] H A N D am 16. Dezember 2026, 19:00–21:00 Uhr, mit Text, Foto und Eventfrog-Anmeldung ergänzen und prüfen.
 - [x] Bildnachweis „© H A N D“ anzeigen, im Bildverzeichnis erfassen und prüfen.
 - [x] Milena Romero als jung-&-hungrig-Beitrag im Archiv „Letzte Monate“ anlegen und prüfen.
