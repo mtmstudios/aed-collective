@@ -24,6 +24,18 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/425c6fce-c90a-446e-a600-3dea367e391b/milena-romero-jung-und-hungrig.jpg",
+    "dateiname": "milena-romero-jung-und-hungrig.jpg",
+    "kategorie": "event",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/425c6fce-c90a-446e-a600-3dea367e391b/milena-romero-jung-und-hungrig.jpg",
+    "verwendungen": [
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
+    ]
+  },
+  {
     "pfad": "/__l5e/assets-v1/a59f815c-3637-405f-a4ad-b19447f840ee/arnd-engeln-portraet.png",
     "dateiname": "dr-arnd-engeln-portraet.png",
     "kategorie": "person",

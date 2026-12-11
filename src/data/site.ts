@@ -79,6 +79,16 @@ export const aedStudio = {
 
 export const events: EventItem[] = [
   {
+    slug: "jung-und-hungrig-milena-romero",
+    titel: "jung & hungrig: zu Gast bei Milena Romero",
+    datum: "2026-12-07",
+    ort: "Stuttgart",
+    format: "jung & hungrig",
+    teaser:
+      "Milena Romero öffnet ihre Türen und gibt einem kleinen Gästekreis Einblicke in ihr Werk – mit anschließendem Get Together.",
+    text: "Geboren in Venezuela, aufgewachsen in Kolumbien, ausgebildet in Mexiko und in Stuttgart zu Hause: Milena Romeros Entwürfe sind so facettenreich wie ihr Lebenslauf. Ob Möbel oder ganze Interiors – ihre Arbeiten verbinden Komplexität und Präzision mit Wärme, Liebe zum Detail mit einem Augenzwinkern. Statt auf laute Effekte setzt Romero auf eine ruhige Gestaltung treu ihrem Leitsatz: „true luxury is quite“.\n\nAm 7. Dezember öffnet die Designerin für die aed-Reihe „jung&hungrig“ ihre Türen und gibt einem kleinen Gästekreis Einblicke in ihr Werk. In intimer Runde können wir in ihr Werk eintauchen - und im Anschluss, wie üblich, bei einem leckeren Get Together den Abend ausklingen lassen.\n\nFair sein: „jung&hungrig“ ist immer schnell ausgebucht. Bitte sichert nur ein Ticket, wenn ihr 100% sicher seid, dass ihr kommen könnt.",
+  },
+  {
     slug: "erinnerungskultur-im-oeffentlichen-raum",
     titel: "Erinnerungskultur im öffentlichen Raum",
     datum: "2026-12-09",

@@ -36,7 +36,9 @@ export const Route = createFileRoute("/programm/$slug")({
         { property: "og:description", content: event.teaser },
         { property: "og:type", content: "article" },
         { property: "og:url", content: absolut(`/programm/${params.slug}`) },
+        { name: "twitter:card", content: "summary_large_image" },
         ...(bild ? [{ property: "og:image", content: absolut(bild) }] : []),
+        ...(bild ? [{ name: "twitter:image", content: absolut(bild) }] : []),
       ],
       links: [{ rel: "canonical", href: absolut(`/programm/${params.slug}`) }],
       scripts: [
@@ -119,7 +121,9 @@ function EventDetail() {
       <div className="shell-narrow py-14 md:py-20">
         <p className="lead">{event.teaser}</p>
         <div className="prose-editorial mt-8 text-muted-foreground">
-          <p>{event.text}</p>
+          {event.text.split("\n\n").map((absatz, index) => (
+            <p key={index}>{absatz}</p>
+          ))}
         </div>
 
         <div className="mt-12 flex flex-wrap gap-3 rule-t pt-8">

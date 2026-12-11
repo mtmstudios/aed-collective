@@ -13,3 +13,4 @@
 - Keep neuland cooperation partners in a dedicated data module, separate from the aed partner list, so neuland edits cannot alter the home page.
 - Use the shared portrait-based selector for both public 2027 jury views; retain the complete roster so adding a portrait restores visibility without re-entering member data.
 - Register CDN portrait replacements in the image manifest using their asset URL as the rights key, so the existing public credit loader resolves them without changing older photographs' rights.
+- Register CDN event photos in the image manifest with the event category and asset URL as rights key, so uploaded program photos appear in the existing image directory.

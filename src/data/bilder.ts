@@ -1,4 +1,5 @@
 import { BILD_MANIFEST } from "@/data/bild-manifest";
+import milenaRomeroFoto from "@/assets/milena-romero-jung-und-hungrig.jpg.asset.json";
 import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json";
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
@@ -48,6 +49,7 @@ export const personenBilder: Record<string, string> = {
 };
 
 export const eventBilder: Record<string, string> = {
+  "jung-und-hungrig-milena-romero": milenaRomeroFoto.url,
   "3d-druck-wohin-geht-die-reise": "/bilder/event/3d-druck-wohin-geht-die-reise.webp",
   "aed-drinks-vins": "/bilder/event/aed-drinks-vins.webp",
   "aed-drinks-x-ecotrii": "/bilder/event/aed-drinks-x-ecotrii.webp",
