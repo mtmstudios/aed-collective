@@ -5,6 +5,7 @@ import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json"
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.json";
+import stefanBehnischPortraet from "@/assets/stefan-behnisch-portraet.jpg.asset.json";
 
 /**
  * Bildangaben der Website, gepflegt im Bildverzeichnis unter
@@ -20,6 +21,7 @@ import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.j
 
 /** Bestätigte Nachweise bleiben auch bei einem Ausfall des Bildverzeichnisses sichtbar. */
 export const bildnachweise: Record<string, string> = {
+  [stefanBehnischPortraet.url]: "goldbird Media",
   [frankHeinleinPortraet.url]: "Janine Kyofsky",
   [wernerSobekPortraet.url]: "Stylepark",
   [handFoto.url]: "H A N D",

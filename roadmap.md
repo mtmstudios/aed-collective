@@ -1,4 +1,5 @@
 # Aufgaben
+- [x] Stefan Behnischs Porträt ersetzen, „© goldbird Media“ im Bildverzeichnis erfassen und prüfen; nicht veröffentlichen.
 - [x] Frank Heinleins Foto auf der Startseite mittig und mit kleinerem Kopf darstellen; andere Porträts unverändert lassen.
 - [x] Frank Heinleins Porträt ersetzen und mit „© Janine Kyofsky“ im Bildverzeichnis erfassen; prüfen, nicht veröffentlichen.
 - [x] Werner Sobeks Porträt ersetzen, „© Stylepark“ ergänzen und im Bildverzeichnis erfassen; prüfen und nicht veröffentlichen.

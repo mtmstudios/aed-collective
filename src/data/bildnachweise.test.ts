@@ -4,6 +4,11 @@ import { bildnachweis } from "./bildnachweise";
 import handFoto from "../assets/hand-jung-und-hungrig.jpg.asset.json";
 import wernerSobekPortraet from "../assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "../assets/frank-heinlein-portraet.jpeg.asset.json";
+import stefanBehnischPortraet from "../assets/stefan-behnisch-portraet.jpg.asset.json";
+
+test("das neue Porträt von Stefan Behnisch ist goldbird Media zugeordnet", () => {
+  strictEqual(bildnachweis(stefanBehnischPortraet.url), "goldbird Media");
+});
 
 test("das neue Porträt von Frank Heinlein ist Janine Kyofsky zugeordnet", () => {
   strictEqual(bildnachweis(frankHeinleinPortraet.url), "Janine Kyofsky");

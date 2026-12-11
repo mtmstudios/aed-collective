@@ -24,6 +24,18 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/0d5e14c3-bfa4-4ad8-9c9d-7579d956e5d9/stefan-behnisch-portraet.jpg",
+    "dateiname": "stefan-behnisch-portraet.jpg",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/0d5e14c3-bfa4-4ad8-9c9d-7579d956e5d9/stefan-behnisch-portraet.jpg",
+    "verwendungen": [
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
+    ]
+  },
+  {
     "pfad": "/__l5e/assets-v1/425c6fce-c90a-446e-a600-3dea367e391b/milena-romero-jung-und-hungrig.jpg",
     "dateiname": "milena-romero-jung-und-hungrig.jpg",
     "kategorie": "event",
@@ -42,7 +54,9 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "jahrgang": null,
     "url": "/__l5e/assets-v1/46d7e76f-e955-4d40-99d0-616772dbc6a8/frank-heinlein-portraet.jpeg",
     "verwendungen": [
-      "Daten bilder"
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
     ]
   },
   {
@@ -1559,10 +1573,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/person/stefan-behnisch.webp",
     "breite": 900,
     "hoehe": 1125,
-    "verwendungen": [
-      "Daten bilder",
-      "Daten site"
-    ]
+    "verwendungen": []
   },
   {
     "pfad": "public/bilder/person/yijing-lu.webp",

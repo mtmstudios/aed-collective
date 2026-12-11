@@ -5,6 +5,7 @@ import arndEngelnPortraet from "@/assets/dr-arnd-engeln-portraet.png.asset.json"
 import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.png.asset.json";
 import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.json";
+import stefanBehnischPortraet from "@/assets/stefan-behnisch-portraet.jpg.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
 // Originaldateien wurden heruntergeladen, zugeschnitten und als WebP unter /public/bilder abgelegt.
 
@@ -48,7 +49,7 @@ export const personenBilder: Record<string, string> = {
   "prof-rahel-flechtner": "/bilder/person/prof-rahel-flechtner.webp",
   "sara-dahme": "/bilder/person/sara-dahme.webp",
   "silvia-olp": "/bilder/person/silvia-olp.webp",
-  "stefan-behnisch": "/bilder/person/stefan-behnisch.webp",
+  "stefan-behnisch": stefanBehnischPortraet.url,
 };
 
 export const eventBilder: Record<string, string> = {

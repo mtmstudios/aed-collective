@@ -67,7 +67,7 @@ for (const [ordner, kategorie, jahrgang] of publicOrdner) {
 }
 
 const cdnPortraets = walk(join(ROOT, "src/assets")).filter(
-  (datei) => datei.endsWith(".asset.json") && (basename(datei).startsWith("dr-katrin-schlecht-") || basename(datei).startsWith("dr-arnd-engeln-") || basename(datei).startsWith("werner-sobek-portraet") || basename(datei).startsWith("frank-heinlein-portraet")),
+  (datei) => datei.endsWith(".asset.json") && (basename(datei).startsWith("dr-katrin-schlecht-") || basename(datei).startsWith("dr-arnd-engeln-") || basename(datei).startsWith("werner-sobek-portraet") || basename(datei).startsWith("frank-heinlein-portraet") || basename(datei).startsWith("stefan-behnisch-portraet")),
 );
 const cdnEvents = walk(join(ROOT, "src/assets")).filter(
   (datei) => datei.endsWith(".asset.json") && (basename(datei).startsWith("milena-romero-") || basename(datei).startsWith("hand-jung-und-hungrig")),
