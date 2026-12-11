@@ -10,6 +10,8 @@ import { coverBilder } from "@/data/cover";
 import { eventBilder } from "@/data/bilder";
 import { Bild } from "@/components/bild";
 import { BildCredit } from "@/components/bild-credit";
+import { Button } from "@/components/ui/button";
+import aktuellerFlyer from "@/assets/aed-2026-02.pdf.asset.json";
 import { HAUPTADRESSE } from "@/lib/adresse";
 import { heuteISO, kommendeTermine, vergangeneTermine, zeitraumLaeuft } from "@/lib/termine";
 
@@ -234,9 +236,13 @@ function ProgrammPage() {
                   <h3 className="display-sm mt-2">Aktueller Flyer</h3>
                   <p className="meta mt-2">Programmheft · aed e.V.</p>
                   <p className="mt-3 body-base">
-                    Das aktuelle Programmheft mit allen Terminen des Halbjahres – hier folgt in
-                    Kürze der Download.
+                    Das aktuelle Programmheft mit allen Terminen des Halbjahres.
                   </p>
+                  <Button asChild variant="area" className="mt-4">
+                    <a href={aktuellerFlyer.url} target="_blank" rel="noopener noreferrer">
+                      PDF herunterladen
+                    </a>
+                  </Button>
                 </article>
                 {kommend.map((e) => (
                   <EventCard key={e.slug} event={e} />
