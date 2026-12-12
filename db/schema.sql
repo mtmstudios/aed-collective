@@ -107,15 +107,25 @@ CREATE TABLE IF NOT EXISTS public.mitgliedsantraege (
   datenschutz_bestaetigt boolean NOT NULL DEFAULT false,
   gemeldet_am timestamptz,
   versandfehler text,
+  -- Grund, falls der Formularschutz die Einsendung abgewiesen hat
+  -- (honigtopf, token-signatur, zu-schnell …). NULL = regulärer Antrag.
+  abgewiesen_als text,
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );
 
+-- Für bestehende Datenbanken, in denen die Tabelle schon steht.
+ALTER TABLE public.mitgliedsantraege
+  ADD COLUMN IF NOT EXISTS abgewiesen_als text;
+
 -- Offene Anträge zuerst: danach sucht die Geschäftsstelle, wenn der Versand
--- einmal gehakt hat.
+-- einmal gehakt hat. Abgewiesene Einsendungen bleiben draußen, sonst füllt
+-- Spam die Liste. Der Index wird neu angelegt, weil die alte Fassung den
+-- Filter noch nicht hatte.
+DROP INDEX IF EXISTS public.mitgliedsantraege_offen_idx;
 CREATE INDEX IF NOT EXISTS mitgliedsantraege_offen_idx
   ON public.mitgliedsantraege (created_at DESC)
-  WHERE gemeldet_am IS NULL;
+  WHERE gemeldet_am IS NULL AND abgewiesen_als IS NULL;
 
 DROP TRIGGER IF EXISTS mitgliedsantraege_updated_at ON public.mitgliedsantraege;
 CREATE TRIGGER mitgliedsantraege_updated_at

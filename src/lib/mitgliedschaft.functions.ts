@@ -22,6 +22,10 @@ const schema = z.object({
   typ: z.string().trim().max(60).default("Personenmitgliedschaft"),
   nachricht: z.string().trim().max(1000).default(""),
   datenschutz: z.boolean(),
+  // Unsichtbares Feld. Bleibt bei echten Einsendungen leer.
+  honigtopf: z.string().max(200).default(""),
+  // Signierte Zeitmarke aus holeAntragToken.
+  token: z.string().max(200).default(""),
 });
 
 export type AntragAntwort = { ok: true } | { ok: false; fehler: string };
@@ -34,6 +38,15 @@ function grund(fehler: unknown): string {
   return String(fehler instanceof Error ? fehler.message : fehler).slice(0, 500);
 }
 
+/**
+ * Gibt dem frisch geöffneten Formular eine signierte Zeitmarke mit.
+ * Siehe formularschutz.server.ts.
+ */
+export const holeAntragToken = createServerFn({ method: "GET" }).handler(async () => {
+  const { stelleTokenAus } = await import("@/lib/formularschutz.server");
+  return { token: stelleTokenAus() };
+});
+
 export const sendeMitgliedsantrag = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => schema.parse(input))
   .handler(async ({ data }): Promise<AntragAntwort> => {
@@ -42,6 +55,36 @@ export const sendeMitgliedsantrag = createServerFn({ method: "POST" })
     }
 
     const { eineZeile, ausfuehren } = await import("@/lib/db.server");
+    const { pruefeEinsendung } = await import("@/lib/formularschutz.server");
+
+    // Abgewiesene Einsendungen werden festgehalten, aber nicht gemeldet: So
+    // lässt sich nachsehen, ob der Schutz greift, und ein fälschlich
+    // aussortierter Antrag ist nicht verloren. Nach außen sieht es aus wie
+    // ein Erfolg – wer erfährt, woran er gescheitert ist, baut es nach.
+    const urteil = pruefeEinsendung({ honigtopf: data.honigtopf, token: data.token });
+    if (!urteil.ok) {
+      console.warn(`[Mitgliedsantrag] Abgewiesen (${urteil.grund}): ${data.email}`);
+      await eineZeile(
+        `INSERT INTO mitgliedsantraege
+           (vorname, nachname, email, organisation, typ, nachricht,
+            datenschutz_bestaetigt, abgewiesen_als)
+         VALUES ($1, $2, $3, $4, $5, $6, true, $7)
+         RETURNING id`,
+        [
+          data.vorname,
+          data.nachname,
+          data.email,
+          data.organisation,
+          data.typ,
+          data.nachricht,
+          urteil.grund,
+        ],
+      ).catch((fehler) => {
+        console.error("[Mitgliedsantrag] Abgewiesenen Antrag speichern fehlgeschlagen:", fehler);
+        return null;
+      });
+      return { ok: true };
+    }
 
     let antrag: { id: string } | null;
     try {
