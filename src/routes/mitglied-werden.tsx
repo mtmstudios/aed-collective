@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Check } from "lucide-react";
-import { sendeMitgliedsantrag } from "@/lib/mitgliedschaft.functions";
+import { holeAntragToken, sendeMitgliedsantrag } from "@/lib/mitgliedschaft.functions";
 import { eventBilder } from "@/data/bilder";
 import { CoverSlider } from "@/components/cover-slider";
 import { HAUPTADRESSE } from "@/lib/adresse";
@@ -49,9 +49,25 @@ const beitraege = [
 
 function MitgliedWerdenPage() {
   const absenden = useServerFn(sendeMitgliedsantrag);
+  const holeToken = useServerFn(holeAntragToken);
   const [gesendet, setGesendet] = useState(false);
   const [fehler, setFehler] = useState<string | null>(null);
   const [laeuft, setLaeuft] = useState(false);
+
+  // Signierte Zeitmarke für den Formularschutz. Sie wird beim Öffnen der
+  // Seite geholt, damit der Server die Ausfülldauer kennt.
+  const [token, setToken] = useState("");
+  useEffect(() => {
+    let abgemeldet = false;
+    holeToken()
+      .then((antwort) => {
+        if (!abgemeldet) setToken(antwort.token);
+      })
+      .catch(() => undefined);
+    return () => {
+      abgemeldet = true;
+    };
+  }, [holeToken]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -78,6 +94,8 @@ function MitgliedWerdenPage() {
           typ: String(daten.get("typ") ?? "Personenmitgliedschaft"),
           nachricht: String(daten.get("nachricht") ?? ""),
           datenschutz: true,
+          honigtopf: String(daten.get("webseite") ?? ""),
+          token,
         },
       });
       if (antwort.ok) setGesendet(true);
@@ -271,6 +289,23 @@ function MitgliedWerdenPage() {
                     rows={4}
                     maxLength={1000}
                     className="mt-1 w-full border border-line bg-card px-3 py-2.5 text-sm"
+                  />
+                </div>
+                {/*
+                  Honigtopf: für Menschen unsichtbar, für Vorlesesoftware
+                  ausgeblendet und nicht per Tabulator erreichbar. Automaten
+                  lesen das Feld aus dem HTML und füllen es aus – genau daran
+                  erkennt der Server sie. Nicht entfernen.
+                */}
+                <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+                  <label htmlFor="webseite">Website (bitte frei lassen)</label>
+                  <input
+                    id="webseite"
+                    name="webseite"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    defaultValue=""
                   />
                 </div>
                 <label className="flex items-start gap-2 text-sm sm:col-span-2">
