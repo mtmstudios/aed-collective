@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 /** Reduzierte Hauptnavigation – alles Weitere steht im Footer. */
 const nav = [
   { to: "/programm", label: "Programm" },
+  { to: "/aed-studio", label: "aed STUDIO" },
   { to: "/verein", label: "Verein" },
   { to: "/mitglied-werden", label: "Mitglied werden" },
 ] as const;

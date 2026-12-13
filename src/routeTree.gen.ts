@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AedStudioRouteImport } from './routes/aed-studio'
 import { Route as DatenschutzRouteImport } from './routes/datenschutz'
 import { Route as ImpressumRouteImport } from './routes/impressum'
 import { Route as JuryRouteImport } from './routes/jury'
@@ -52,6 +53,11 @@ import { Route as NeulandGewinnerJahrSlugRouteImport } from './routes/neuland.ge
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AedStudioRoute = AedStudioRouteImport.update({
+  id: '/aed-studio',
+  path: '/aed-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DatenschutzRoute = DatenschutzRouteImport.update({
@@ -250,6 +256,7 @@ const NeulandGewinnerJahrSlugRoute = NeulandGewinnerJahrSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aed-studio': typeof AedStudioRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jury': typeof JuryRoute
@@ -291,6 +298,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aed-studio': typeof AedStudioRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jury': typeof JuryRoute
@@ -330,6 +338,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aed-studio': typeof AedStudioRoute
   '/datenschutz': typeof DatenschutzRoute
   '/impressum': typeof ImpressumRoute
   '/jury': typeof JuryRoute
@@ -373,6 +382,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/aed-studio'
     | '/datenschutz'
     | '/impressum'
     | '/jury'
@@ -414,6 +424,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/aed-studio'
     | '/datenschutz'
     | '/impressum'
     | '/jury'
@@ -452,6 +463,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/aed-studio'
     | '/datenschutz'
     | '/impressum'
     | '/jury'
@@ -494,6 +506,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AedStudioRoute: typeof AedStudioRoute
   DatenschutzRoute: typeof DatenschutzRoute
   ImpressumRoute: typeof ImpressumRoute
   JuryRoute: typeof JuryRoute
@@ -527,6 +540,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aed-studio': {
+      id: '/aed-studio'
+      path: '/aed-studio'
+      fullPath: '/aed-studio'
+      preLoaderRoute: typeof AedStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/datenschutz': {
@@ -867,6 +887,7 @@ const VereinVorstandRouteWithChildren = VereinVorstandRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AedStudioRoute: AedStudioRoute,
   DatenschutzRoute: DatenschutzRoute,
   ImpressumRoute: ImpressumRoute,
   JuryRoute: JuryRoute,

@@ -39,13 +39,7 @@ function Index() {
   const heute = heuteISO();
   const kommende = kommendeTermine(events, heute);
   const studioLaeuft = zeitraumLaeuft(aedStudio.bis, heute);
-  // Solange die Ausstellung läuft, führt der Studio-Block den Bereich an und die
-  // nächsten zwei Termine stehen daneben; danach übernimmt der nächste Termin
-  // den großen Platz. Damit stehen hier höchstens drei anstehende Termine – und
-  // nie ein vergangener: der wandert mit dem Tageswechsel von allein ins
-  // Programm-Archiv, ohne Deploy und ohne Zutun.
-  const aufmacher = studioLaeuft ? undefined : kommende[0];
-  const nebenan = (studioLaeuft ? kommende : kommende.slice(1)).slice(0, 2);
+  const nebenan = kommende.slice(0, 2);
   // Vorstand und Beirat als Gesichter des Vereins, ohne Doppelungen
   const koepfe = [...vorstand, ...beirat].filter(
     (p, i, alle) => alle.findIndex((a) => a.name === p.name) === i,
@@ -92,7 +86,40 @@ function Index() {
         </div>
       </section>
 
-      {/* Aufmacher-Raster: ein großer Termin, zwei begleitende */}
+      {studioLaeuft && (
+        <section className="shell topic-rule py-14 md:py-20" aria-labelledby="studio-start-titel">
+          <SectionTitle id="studio-start-titel" titel="aed STUDIO" href="/aed-studio" linkText="Mehr zum aed STUDIO" noRule />
+          <div className="mt-10 grid gap-8 md:grid-cols-12">
+              <article className="grid gap-8 md:col-span-12 md:grid-cols-12">
+                <div className="relative aspect-4/3 bg-muted md:col-span-7">
+                  <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
+                  <Bild
+                    src="/bilder/event/aed-studio-form-of-play.webp"
+                    alt="aed STUDIO – ein Raum für Kunst und Gestaltung"
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover object-[50%_77%]"
+                  />
+                </div>
+                <div className="md:col-span-5">
+                <p className="eyebrow">Neues Format</p>
+                <h3 className="display-md mt-2">aed STUDIO – ein Raum für Kunst und Gestaltung</h3>
+                <p className="meta mt-2">
+                  {formatDatum(aedStudio.von)} bis zum {formatDatum(aedStudio.bis)} · Christophstr.
+                  6, 70178 Stuttgart
+                </p>
+                <p className="mt-4 max-w-prose">
+                  Was entsteht, wenn eine Filmemacherin mit einem Architekten arbeitet oder Sound
+                  auf Design trifft? Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und
+                  Gestaltungsschaffende genau das aus.
+                </p>
+                </div>
+              </article>
+          </div>
+        </section>
+      )}
+
+      {/* Kommende Termine, getrennt vom eigenständigen Studio-Bereich */}
       <section className="shell py-14 md:py-20" aria-labelledby="programm-titel">
         <SectionTitle
           id="programm-titel"
@@ -104,53 +131,9 @@ function Index() {
           linkText="Alle Termine"
           noRule
         />
-        {studioLaeuft || aufmacher ? (
-          <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-12">
-            {studioLaeuft ? (
-              /* Großer Beitrag: neues Format aed STUDIO, solange die Ausstellung läuft */
-              <article className="md:col-span-7">
-                <div className="relative aspect-4/3 bg-muted">
-                  <BildCredit src="/bilder/event/aed-studio-form-of-play.webp" />
-                  <Bild
-                    src="/bilder/event/aed-studio-form-of-play.webp"
-                    alt="aed STUDIO – ein Raum für Kunst und Gestaltung"
-                    loading="lazy"
-                    decoding="async"
-                    className="h-full w-full object-cover object-[50%_77%]"
-                  />
-                </div>
-                <p className="eyebrow mt-4">Neues Format</p>
-                <h3 className="display-md mt-2">aed STUDIO – ein Raum für Kunst und Gestaltung</h3>
-                <p className="meta mt-2">
-                  {formatDatum(aedStudio.von)} bis zum {formatDatum(aedStudio.bis)} · Christophstr.
-                  6, 70178 Stuttgart
-                </p>
-                <p className="mt-4 max-w-prose">
-                  Was entsteht, wenn eine Filmemacherin mit einem Architekten arbeitet oder Sound
-                  auf Design trifft? Im aed STUDIO in Stuttgart-Mitte probieren junge Kunst- und
-                  Gestaltungsschaffende genau das aus.
-                </p>
-              </article>
-            ) : (
-              aufmacher && (
-                <div className="md:col-span-7">
-                  <EventCard event={aufmacher} gross />
-                </div>
-              )
-            )}
-            <div className="grid gap-10 md:col-span-5 md:col-start-8">
-              {nebenan.length > 0 ? (
-                nebenan.map((e) => <EventCard key={e.slug} event={e} />)
-              ) : (
-                // Lieber ein ehrlicher Hinweis als eine leere Spalte. Vergangene
-                // Termine auffüllen kommt nicht in Frage: ohne Kennzeichnung
-                // sehen sie für Besucher wie anstehende aus.
-                <p className="body-base text-muted-foreground">
-                  Weitere Termine kündigen wir über unseren Newsletter, Instagram und unsere
-                  WhatsApp-Gruppe an.
-                </p>
-              )}
-            </div>
+        {nebenan.length > 0 ? (
+          <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+            {nebenan.map((e) => <EventCard key={e.slug} event={e} />)}
           </div>
         ) : (
           <p className="lead mt-10 text-muted-foreground">
