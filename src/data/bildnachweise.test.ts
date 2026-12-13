@@ -5,6 +5,13 @@ import handFoto from "../assets/hand-jung-und-hungrig.jpg.asset.json";
 import wernerSobekPortraet from "../assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "../assets/frank-heinlein-portraet.jpeg.asset.json";
 import stefanBehnischPortraet from "../assets/stefan-behnisch-portraet.jpg.asset.json";
+import johannaNevesPimentaPortraet from "../assets/johanna-neves-pimenta-portraet.jpg.asset.json";
+import { personenBilder } from "./bilder";
+
+test("Johanna Neves Pimentas gemeinsames Porträt trägt den bestätigten Bildnachweis", () => {
+  strictEqual(personenBilder["johanna-neves-pimenta"], johannaNevesPimentaPortraet.url);
+  strictEqual(bildnachweis(johannaNevesPimentaPortraet.url), "Konradin Medien GmbH / Laura Androsevic");
+});
 
 test("das neue Porträt von Stefan Behnisch ist goldbird Media zugeordnet", () => {
   strictEqual(bildnachweis(stefanBehnischPortraet.url), "goldbird Media");

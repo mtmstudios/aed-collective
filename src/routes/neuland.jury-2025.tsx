@@ -22,6 +22,8 @@ export const Route = createFileRoute("/neuland/jury-2025")({
         content: "21 Fachleute entscheiden über die Preise des Wettbewerbs.",
       },
       { property: "og:url", content: `${HAUPTADRESSE}/neuland/jury-2025` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${HAUPTADRESSE}/neuland/jury-2025` }],
   }),

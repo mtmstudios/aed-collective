@@ -6,6 +6,7 @@ import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.p
 import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.json";
 import stefanBehnischPortraet from "@/assets/stefan-behnisch-portraet.jpg.asset.json";
+import johannaNevesPimentaPortraet from "@/assets/johanna-neves-pimenta-portraet.jpg.asset.json";
 
 /**
  * Bildangaben der Website, gepflegt im Bildverzeichnis unter
@@ -21,6 +22,7 @@ import stefanBehnischPortraet from "@/assets/stefan-behnisch-portraet.jpg.asset.
 
 /** Bestätigte Nachweise bleiben auch bei einem Ausfall des Bildverzeichnisses sichtbar. */
 export const bildnachweise: Record<string, string> = {
+  [johannaNevesPimentaPortraet.url]: "Konradin Medien GmbH / Laura Androsevic",
   [stefanBehnischPortraet.url]: "goldbird Media",
   [frankHeinleinPortraet.url]: "Janine Kyofsky",
   [wernerSobekPortraet.url]: "Stylepark",

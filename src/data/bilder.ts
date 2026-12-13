@@ -6,6 +6,7 @@ import katrinSchlechtPortraet from "@/assets/dr-katrin-schlecht-annette-koroll.p
 import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.json";
 import stefanBehnischPortraet from "@/assets/stefan-behnisch-portraet.jpg.asset.json";
+import johannaNevesPimentaPortraet from "@/assets/johanna-neves-pimenta-portraet.jpg.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
 // Originaldateien wurden heruntergeladen, zugeschnitten und als WebP unter /public/bilder abgelegt.
 
@@ -20,7 +21,7 @@ export const personenBilder: Record<string, string> = {
   "dr-ulrike-groos": "/bilder/person/dr-ulrike-groos.webp",
   "frank-seeger": "/bilder/person/frank-seeger.webp",
   "joachim-stumpp": "/bilder/person/joachim-stumpp.webp",
-  "johanna-neves-pimenta": "/bilder/person/johanna-neves-pimenta.webp",
+  "johanna-neves-pimenta": johannaNevesPimentaPortraet.url,
   "johannes-milla": "/bilder/person/johannes-milla.webp",
   "kai-bierich": "/bilder/person/kai-bierich.webp",
   "lisa-zech": "/bilder/person/lisa-zech.webp",

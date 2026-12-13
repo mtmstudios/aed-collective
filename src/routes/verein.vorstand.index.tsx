@@ -16,6 +16,8 @@ export const Route = createFileRoute("/verein/vorstand/")({
       { property: "og:title", content: "Vorstand – aed e.V. Stuttgart" },
       { property: "og:description", content: "Die fünf Personen im Vorstand des aed e.V." },
       { property: "og:url", content: `${HAUPTADRESSE}/verein/vorstand` },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: `${HAUPTADRESSE}/verein/vorstand` }],
   }),

@@ -72,6 +72,18 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/9b76152b-a711-4713-82bd-b7f2786de857/johanna-neves-pimenta-portraet.jpg",
+    "dateiname": "johanna-neves-pimenta-portraet.jpg",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/9b76152b-a711-4713-82bd-b7f2786de857/johanna-neves-pimenta-portraet.jpg",
+    "verwendungen": [
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
+    ]
+  },
+  {
     "pfad": "/__l5e/assets-v1/a59f815c-3637-405f-a4ad-b19447f840ee/arnd-engeln-portraet.png",
     "dateiname": "dr-arnd-engeln-portraet.png",
     "kategorie": "person",
@@ -1291,10 +1303,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/person/johanna-neves-pimenta.webp",
     "breite": 900,
     "hoehe": 1125,
-    "verwendungen": [
-      "Daten bilder",
-      "Daten site"
-    ]
+    "verwendungen": []
   },
   {
     "pfad": "public/bilder/person/johannes-milla.webp",
