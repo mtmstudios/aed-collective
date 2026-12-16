@@ -117,6 +117,11 @@ function passwortStimmt(passwort: string, gespeichert: string): boolean {
   if (teile.length !== 3 || teile[0] !== "scrypt") return false;
   const salt = Buffer.from(teile[1], "hex");
   const erwartet = Buffer.from(teile[2], "hex");
+  // Ungültiges Hex ergibt stillschweigend leere Puffer. Ohne diese Schranke
+  // verglichen wir unten zwei leere Puffer – und jedes beliebige Passwort
+  // würde passen. Ein verstümmelter Hash muss alle abweisen, nicht alle
+  // hereinlassen.
+  if (salt.length !== 16 || erwartet.length !== 64) return false;
   const berechnet = scryptSync(passwort, salt, erwartet.length);
   return timingSafeEqual(berechnet, erwartet);
 }
