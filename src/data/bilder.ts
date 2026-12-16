@@ -7,6 +7,7 @@ import wernerSobekPortraet from "@/assets/werner-sobek-portraet.jpg.asset.json";
 import frankHeinleinPortraet from "@/assets/frank-heinlein-portraet.jpeg.asset.json";
 import stefanBehnischPortraet from "@/assets/stefan-behnisch-portraet.jpg.asset.json";
 import johannaNevesPimentaPortraet from "@/assets/johanna-neves-pimenta-portraet.jpg.asset.json";
+import andreasUebelePortraet from "@/assets/andreas-uebele-portraet.jpeg.asset.json";
 // Automatisch generiert: Bildbestand der alten Jimdo-Sites (Stand 28.07.2026).
 // Originaldateien wurden heruntergeladen, zugeschnitten und als WebP unter /public/bilder abgelegt.
 
@@ -42,7 +43,7 @@ export const personenBilder: Record<string, string> = {
   "olaf-barski": "/bilder/person/olaf-barski.webp",
   "peter-scheerer": "/bilder/person/peter-scheerer.webp",
   "petra-stephan": "/bilder/person/petra-stephan.webp",
-  "prof-andreas-uebele": "/bilder/person/prof-andreas-uebele.webp",
+  "prof-andreas-uebele": andreasUebelePortraet.url,
   "prof-dr-dr-e-h-dr-h-c-werner-sobek": wernerSobekPortraet.url,
   "prof-dr-phil-stephan-trueby": "/bilder/person/prof-dr-phil-stephan-trueby.webp",
   "prof-juergen-spaeth": "/bilder/person/prof-juergen-spaeth.webp",

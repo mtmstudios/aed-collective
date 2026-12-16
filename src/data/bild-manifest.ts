@@ -72,6 +72,18 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     ]
   },
   {
+    "pfad": "/__l5e/assets-v1/7e187030-f76e-4122-8820-1f398999e842/andreas-uebele-portraet.jpeg",
+    "dateiname": "andreas-uebele-portraet.jpeg",
+    "kategorie": "person",
+    "jahrgang": null,
+    "url": "/__l5e/assets-v1/7e187030-f76e-4122-8820-1f398999e842/andreas-uebele-portraet.jpeg",
+    "verwendungen": [
+      "Daten bilder",
+      "Daten bildnachweise",
+      "Daten bildnachweise.test"
+    ]
+  },
+  {
     "pfad": "/__l5e/assets-v1/9b76152b-a711-4713-82bd-b7f2786de857/johanna-neves-pimenta-portraet.jpg",
     "dateiname": "johanna-neves-pimenta-portraet.jpg",
     "kategorie": "person",
@@ -316,7 +328,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "hoehe": 1080,
     "verwendungen": [
       "Seite /",
-      "Seite /programm"
+      "Seite /aed-studio"
     ]
   },
   {
@@ -1484,9 +1496,7 @@ export const BILD_MANIFEST: BildManifestEintrag[] = [
     "url": "/bilder/person/prof-andreas-uebele.webp",
     "breite": 900,
     "hoehe": 1125,
-    "verwendungen": [
-      "Daten bilder"
-    ]
+    "verwendungen": []
   },
   {
     "pfad": "public/bilder/person/prof-dr-dr-e-h-dr-h-c-werner-sobek.webp",

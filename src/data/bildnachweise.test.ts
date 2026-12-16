@@ -6,7 +6,13 @@ import wernerSobekPortraet from "../assets/werner-sobek-portraet.jpg.asset.json"
 import frankHeinleinPortraet from "../assets/frank-heinlein-portraet.jpeg.asset.json";
 import stefanBehnischPortraet from "../assets/stefan-behnisch-portraet.jpg.asset.json";
 import johannaNevesPimentaPortraet from "../assets/johanna-neves-pimenta-portraet.jpg.asset.json";
+import andreasUebelePortraet from "../assets/andreas-uebele-portraet.jpeg.asset.json";
 import { personenBilder } from "./bilder";
+
+test("Andreas Uebeles gemeinsames Porträt trägt den bestätigten Bildnachweis", () => {
+  strictEqual(personenBilder["prof-andreas-uebele"], andreasUebelePortraet.url);
+  strictEqual(bildnachweis(andreasUebelePortraet.url), "Joachim Baldauf");
+});
 
 test("Johanna Neves Pimentas gemeinsames Porträt trägt den bestätigten Bildnachweis", () => {
   strictEqual(personenBilder["johanna-neves-pimenta"], johannaNevesPimentaPortraet.url);
